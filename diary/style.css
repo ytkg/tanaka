@@ -2,13 +2,8 @@
 *{box-sizing:border-box}
 body{margin:0}
 a{color:var(--accent);text-underline-offset:.2em}
-.bar{display:flex;justify-content:space-between;align-items:center;gap:.75rem;padding:.8rem clamp(1rem,5vw,4rem);border-bottom:1px solid var(--line);background:#fff}
-.brand,.bar nav a,.destination{text-decoration:none}
-.brand{font-weight:800;font-size:1.25rem;color:var(--ink);white-space:nowrap}
-.brand span,.destination span{color:var(--accent)}
-.bar nav{display:flex;gap:.25rem}
-.bar nav a{padding:.375rem .68rem;border-radius:.55rem;color:var(--muted);font-size:.875rem;font-weight:650;white-space:nowrap}
-.bar nav a[aria-current],.bar nav a:hover{background:#efebff;color:#4d32b8}
+.destination{text-decoration:none}
+.destination span{color:var(--accent)}
 main{max-width:46rem;margin:auto;padding:0 clamp(1rem,4vw,1.8rem) 3rem}
 .hero{padding:clamp(2rem,8vw,4.5rem) 0 clamp(1.6rem,6vw,3rem)}
 .hero p,.destination p{margin:.5rem 0 0;color:var(--muted)}
@@ -50,4 +45,10 @@ img{display:block;width:100%;max-width:21rem;height:auto;margin:1.2rem auto 0}
 .shelf-record dd{margin:0;text-align:right}
 .plant{font-weight:750}
 @media(min-width:40rem){.shelf-grid{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}}
-@media(max-width:360px){.bar{padding-inline:.65rem}.bar nav a{padding-inline:.42rem}}
+
+main{padding-bottom:calc(6rem + env(safe-area-inset-bottom, 0px))}
+.site-footer{position:fixed;z-index:10;bottom:0;left:0;right:0;padding:.45rem max(1rem,env(safe-area-inset-right)) max(.5rem,env(safe-area-inset-bottom)) max(1rem,env(safe-area-inset-left));pointer-events:none}
+.bottom-nav{pointer-events:auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.2rem;max-width:26rem;margin:auto;padding:.25rem;background:#fff;border:1px solid var(--line);border-radius:1rem;box-shadow:0 .4rem 1.8rem #24213c1a}
+.bottom-nav a{display:grid;place-items:center;align-content:center;gap:.14rem;min-height:3.05rem;border-radius:.75rem;font-size:clamp(.65rem,2.9vw,.78rem);line-height:1.15;text-align:center;color:var(--muted);font-weight:650;text-decoration:none;white-space:nowrap}
+.bottom-nav a[aria-current],.bottom-nav a:hover{background:#efebff;color:#4d32b8}
+.bottom-nav svg{width:1.15rem;height:1.15rem}
