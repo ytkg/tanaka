@@ -240,3 +240,5 @@ h1,h2,h3,.official-intro h1{font-family:var(--display-font);letter-spacing:-.025
 
 .profile-story-pic{display:block;width:100%;height:auto;max-width:none;margin:.95rem 0 0;border-radius:.56rem}
 .profile-story-plant{width:min(100%,15rem);aspect-ratio:1/1;object-fit:cover;object-position:center 33%}
+/* The SPA heading remains a screen-reader focus target, not a control. */
+main h1[tabindex="-1"]:focus{outline:none}
