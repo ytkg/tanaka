@@ -208,11 +208,9 @@ h1,h2,h3,.official-intro h1{font-family:var(--display-font);letter-spacing:-.025
 .motion-backdrop i:nth-child(1){top:-17%;left:-11vw;width:clamp(12rem,35vw,31rem);height:clamp(12rem,35vw,31rem);background:#bec9f83d;transform:translateY(var(--sky,0px)) rotate(25deg)}
 .motion-backdrop i:nth-child(2){top:83%;right:-14vw;width:clamp(13rem,39vw,35rem);height:clamp(13rem,39vw,35rem);background:#f3ce784c;transform:translateY(var(--middle,0px)) rotate(-24deg)}
 .motion-backdrop i:nth-child(3){bottom:96%;left:9vw;width:clamp(4rem,10vw,9rem);height:clamp(4rem,10vw,9rem);background:#eb9c8655;transform:translateY(var(--near,0px)) rotate(30deg)}
-.home-room,.notes article,.profile-copy{transform:translateY(var(--entry,0px))}
 @media(max-width:39rem){.official-home .portrait-leaf{width:27%;left:-7%;bottom:29%}.theme-diary #entries article p{max-width:none}}
 @media(prefers-reduced-motion:reduce){
  .motion-backdrop i{--sky:0px;--middle:0px;--near:0px}
- .home-room,.notes article,.profile-copy{--entry:0px}
 }
 
 /* Let the large moving shapes show through the card, not through the text. */
@@ -238,7 +236,21 @@ h1,h2,h3,.official-intro h1{font-family:var(--display-font);letter-spacing:-.025
 .bottom-nav[data-navigating] a[aria-current]:not([data-pending]){background:transparent;color:var(--muted)}
 @media(hover:hover) and (pointer:fine){.bottom-nav a[data-pending]:hover{background:var(--destination);color:#26243a}}
 
-.profile-story-pic{display:block;width:100%;height:auto;max-width:none;margin:.95rem 0 0;border-radius:.56rem}
-.profile-story-plant{width:min(100%,15rem);aspect-ratio:1/1;object-fit:cover;object-position:center 33%}
 /* The SPA heading remains a screen-reader focus target, not a control. */
 main h1[tabindex="-1"]:focus{outline:none}
+
+
+/* Keep card edges on the layout grid while the decorative layers move. */
+:root{--card-gap:clamp(.9rem,2vw,1.25rem)}
+main{padding-top:clamp(.55rem,1.6vw,1rem)}
+.official-home{padding-top:clamp(.45rem,1.4vw,.9rem)}
+.official-home .official-hero,.home-room,.chapter{margin-bottom:var(--card-gap)}
+.home-room:last-child{margin-bottom:0}
+#entries,.notes,.profile-grid,.shelf-grid{gap:var(--card-gap)}
+.chapter:has(.chapter-photo){grid-template-columns:minmax(0,1fr) minmax(5rem,31%);padding-bottom:0}
+.chapter:has(.chapter-photo)>div{padding-bottom:clamp(1.15rem,5vw,2.8rem)}
+.chapter-photo{align-self:end;position:relative;margin:0;isolation:isolate}
+.chapter-photo img{width:100%;margin:0}
+.chapter-photo-diary img{height:clamp(7rem,22vw,13rem);object-fit:cover;object-position:63% center;border-radius:4rem 4rem 0 0}
+.chapter-photo-shelf img{height:clamp(7rem,23vw,14rem);object-fit:contain;object-position:center bottom}
+.chapter-photo-shelf::before{content:"";position:absolute;z-index:-1;inset:14% 3% 0;border-radius:55% 45% 36% 40%;background:#f5df8e}

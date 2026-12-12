@@ -15,16 +15,14 @@ function render() {
   const pending = [...visible].map(panel => {
     const rect = panel.getBoundingClientRect();
     const amount = Math.min(560, Math.max(0, -rect.top));
-    const reveal = Math.min(1, Math.max(0, (height - rect.top) / (height * .46)));
-    return [panel, amount, reveal];
+    return [panel, amount];
   });
   backdrop?.style.setProperty('--sky', (p * height * .47) + 'px');
   backdrop?.style.setProperty('--middle', (-p * height * .78) + 'px');
   backdrop?.style.setProperty('--near', (p * height * 1.26) + 'px');
-  for (const [panel, amount, reveal] of pending) {
+  for (const [panel, amount] of pending) {
     panel.style.setProperty('--drift', (amount * .54) + 'px');
     panel.style.setProperty('--float', (amount * -.30) + 'px');
-    panel.style.setProperty('--entry', ((1 - reveal) * 30) + 'px');
   }
 }
 function schedule() {
@@ -39,7 +37,7 @@ function connect() {
   panels = [...document.querySelectorAll(selector)];
   if (motion.matches) {
     for (const k of ['--sky','--middle','--near']) backdrop?.style.removeProperty(k);
-    for (const panel of panels) for (const k of ['--drift','--float','--entry']) panel.style.removeProperty(k);
+    for (const panel of panels) for (const k of ['--drift','--float']) panel.style.removeProperty(k);
     return;
   }
   if ('IntersectionObserver' in window) {
