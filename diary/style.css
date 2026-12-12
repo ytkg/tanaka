@@ -147,3 +147,50 @@ main{max-width:58rem;padding-top:clamp(1rem,4vw,2rem)}
 .bottom-nav a[aria-current]{background:var(--tab);color:#26243a}
 @media(max-width:360px){.site-footer{padding-inline:.45rem}.bottom-nav{gap:0}.chapter{grid-template-columns:minmax(0,1fr) 3.7rem}.profile-chapter{grid-template-columns:minmax(0,1fr) 6rem}}
 @media(prefers-reduced-motion:reduce){.chapter::before,.chapter-figure,.profile-portrait::before,.portrait-paper,.portrait-spark,.portrait-leaf{--drift:0px;--float:0px}}
+
+/* An editorial front, with the rooms in navigation order. */
+body{isolation:isolate}
+.motion-backdrop{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.motion-backdrop i{position:absolute;display:block;border:1px solid #4d357727;width:clamp(5rem,15vw,14rem);height:clamp(5rem,15vw,14rem);border-radius:46% 54% 45% 55%;background:#d7d0e42e}
+.motion-backdrop i:nth-child(1){top:4%;left:-3rem;transform:translateY(calc(var(--travel,0px) * .11)) rotate(22deg)}
+.motion-backdrop i:nth-child(2){top:48%;right:-3rem;background:#f5df8e4d;transform:translateY(calc(var(--travel,0px) * -.12)) rotate(-24deg)}
+.motion-backdrop i:nth-child(3){bottom:5%;left:5%;width:3.6rem;height:3.6rem;background:#b4d8c348;transform:translateY(calc(var(--travel,0px) * -.25)) rotate(30deg)}
+.official-home{max-width:65rem}
+.official-home .official-hero{background:#3d4ab0;color:#fffdf2;border:0;border-radius:.35rem;gap:0;padding:clamp(1.2rem,6.8vw,4.8rem);min-height:clamp(22rem,56vw,37rem);margin-bottom:2rem}
+.official-home .official-intro{position:relative;z-index:2}
+.official-home .official-intro .kicker,.official-home .official-intro p:not(.kicker){color:#f5f4ff}
+.official-home .official-intro h1{font-size:clamp(4rem,15.5vw,9rem)}
+.official-home .official-intro h1 span{color:#e9ed8c}
+.official-home .official-primary{color:#fffde3;border-color:#d8df89}
+.official-home .official-primary:focus-visible{outline-color:#fff}
+.official-home .portrait-stage{width:min(115%,26rem);margin-right:-.7rem}
+.official-home .portrait-paper{background:#e7e986;border:1px solid #22244640;transform:translateY(var(--drift,0px)) rotate(-13deg)}
+.official-home .portrait-spark{top:8%;right:-5%}
+.official-home .portrait-leaf{bottom:12%;left:-8%}
+.official-home .tanaka-portrait{width:93%}
+.home-room{position:relative;isolation:isolate;overflow:hidden;padding:clamp(1.15rem,5vw,2.6rem);border-radius:.35rem;margin-bottom:.8rem}
+.room-diary{--room:#c5e5ed;background:var(--room)}
+.room-notes{--room:#f9d0c5;background:var(--room)}
+.room-shelf{--room:#d6e8bd;background:var(--room)}
+.room-profile{--room:#dfd4f3;background:var(--room)}
+.home-room:not(.room-diary){display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:1rem}
+.home-room::before{content:"";position:absolute;z-index:-1;width:46%;height:130%;right:-12%;top:-33%;background:#fff6;border:1px solid #372e4b20;border-radius:42% 58% 49% 51%;transform:translateY(var(--drift,0px)) rotate(-18deg)}
+.home-room::after{content:"";position:absolute;z-index:-1;right:18%;top:12%;width:1.75rem;height:1.75rem;background:#fff8;border:1px solid #372e4b29;transform:translateY(var(--float,0px)) rotate(25deg);border-radius:44% 56% 48% 52%}
+.home-room h2{margin:.2rem 0 0;font-size:clamp(1.65rem,7vw,3rem)}
+.home-room small{display:block;color:#40384d;font-size:.67rem;font-weight:800;letter-spacing:.12em}
+.home-room p:not(#recent-status){margin:.3rem 0 0}
+.home-room .section-line{border-color:#27213b40}
+.home-room .room-link{display:grid;place-items:center;width:3.15rem;height:3.15rem;background:#fff9;border:1px solid #3a315d52;border-radius:50%;color:#312654;text-decoration:none;font-size:1.45rem}
+.home-room .room-link:hover{background:#fff}
+#entries article,.notes article,.shelf-grid,.profile-copy{position:relative;isolation:isolate;overflow:hidden}
+#entries article::after,.notes article::after,.shelf-grid::after,.profile-copy::after{content:"";position:absolute;z-index:-1;top:.8rem;right:-1.7rem;width:3.6rem;height:3.6rem;border:1px solid var(--panel-edge);background:var(--panel);opacity:.55;border-radius:45% 55% 51% 49%;transform:translateY(var(--float,0px)) rotate(22deg);pointer-events:none}
+.shelf-grid::after{width:9rem;height:9rem;right:-3rem;top:36%;transform:translateY(var(--drift,0px)) rotate(22deg)}
+@media(max-width:39rem){
+ .official-home .official-hero{min-height:auto;padding-bottom:0;gap:.45rem}
+ .official-home .portrait-stage{width:min(84%,18rem);margin:0 auto .75rem}
+ .official-home .tanaka-portrait{width:88%;max-height:16rem}
+ .home-room::before{width:65%}
+}
+@media(prefers-reduced-motion:reduce){
+ .motion-backdrop i,.home-room::before,.home-room::after,#entries article::after,.notes article::after,.shelf-grid::after,.profile-copy::after{--travel:0px;--drift:0px;--float:0px}
+}
