@@ -1,12 +1,12 @@
 const prefix = 'tanaka-pages-';
-const version = prefix + 'v19';
+const version = prefix + 'v20';
 const scope = self.registration.scope;
 const urls = [
   './', './diary/', './notes/', './shelf/', './profile/', './offline.html',
   './navigation.js?v=18', './home.js?v=17', './diary/diary.js?v=17', './diary/style.css?v=23', './motion.js?v=18', './assets/tanaka-portrait.png', './assets/tanaka-diary-cutout.png', './assets/tanaka-plant-cutout.png', './assets/tanaka-profile-cutout.png', './assets/tanaka-notes-cutout.png',
   './diary/index.json', './diary/images/2026-12-12.png', './pwa.js?v=8',
-  './manifest.webmanifest?v=4', './icons/apple-touch-icon-secretary.png',
-  './icons/icon-192-secretary.png', './icons/icon-512-secretary.png'
+  './manifest.webmanifest?v=5', './icons/apple-touch-icon-portrait.png',
+  './icons/icon-192-portrait.png', './icons/icon-512-portrait.png'
 ].map(path => new URL(path, scope).href);
 const offline = new URL('./offline.html', scope).href;
 self.addEventListener('install', event => {
