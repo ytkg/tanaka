@@ -12,9 +12,28 @@ try {
     const date = el('time', entry.date.replaceAll('-', '.'));
     date.dateTime = entry.date;
     article.append(date, el('h2', entry.title));
+    let sourceUrl;
+    if (entry.source?.url) {
+      try {
+        const url = new URL(entry.source.url);
+        const isArticle = url.origin === 'https://masusono.com' && /^\/articles\/[^/]+\/?$/.test(url.pathname);
+        if (isArticle || url.href === 'https://caudex-days.com/') sourceUrl = url.href;
+      } catch { /* Leave invalid links as text. */ }
+    }
+    const label = entry.source?.inlineLabel;
+    let linked = false;
     for (const paragraph of entry.body.split(/\n\s*\n/)) {
-      const p = el('p', paragraph);
+      const p = document.createElement('p');
       p.style.whiteSpace = 'pre-line';
+      const at = sourceUrl && !linked && typeof label === 'string' && label ? paragraph.indexOf(label) : -1;
+      if (at >= 0) {
+        const anchor = el('a', label);
+        anchor.href = sourceUrl;
+        p.append(paragraph.slice(0, at), anchor, paragraph.slice(at + label.length));
+        linked = true;
+      } else {
+        p.textContent = paragraph;
+      }
       article.append(p);
     }
     if (entry.image?.url) {
@@ -28,18 +47,12 @@ try {
         article.append(img);
       }
     }
-    if (entry.source?.url) {
-      try {
-        const url = new URL(entry.source.url);
-        const isArticle = url.origin === 'https://masusono.com' && /^\/articles\/[^/]+\/?$/.test(url.pathname);
-        if (isArticle || url.href === 'https://caudex-days.com/') {
-          const source = el('a', entry.source.title || '元の記事を読む');
-          source.href = url.href;
-          const line = document.createElement('p');
-          line.append(source);
-          article.append(line);
-        }
-      } catch { /* An invalid source does not stop the current diary. */ }
+    if (sourceUrl && !linked) {
+      const anchor = el('a', entry.source.title || '元の記事を読む');
+      anchor.href = sourceUrl;
+      const line = document.createElement('p');
+      line.append(anchor);
+      article.append(line);
     }
     list.append(article);
   }
