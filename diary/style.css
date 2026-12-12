@@ -1,3 +1,4 @@
+@import url("https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@700;900&display=swap");
 :root{color-scheme:light;--ink:#181822;--muted:#5f6070;--line:#e6e5ed;--accent:#543bc2;background:#f8f8fc;color:var(--ink);font:16px/1.75 -apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",Meiryo,sans-serif}
 *{box-sizing:border-box}
 body{margin:0}
@@ -193,4 +194,23 @@ body{isolation:isolate}
 }
 @media(prefers-reduced-motion:reduce){
  .motion-backdrop i,.home-room::before,.home-room::after,#entries article::after,.notes article::after,.shelf-grid::after,.profile-copy::after{--travel:0px;--drift:0px;--float:0px}
+}
+
+/* Continuous layers through the page; writing stays on its own plane. */
+:root{--display-font:"Zen Maru Gothic","Hiragino Maru Gothic ProN",Meiryo,sans-serif}
+h1,h2,h3,.official-intro h1{font-family:var(--display-font);letter-spacing:-.025em}
+.official-intro h1,.chapter h1,.home-room h2{font-weight:900}
+#entries article h2,.notes h2,.profile-copy h2{font-weight:700}
+.theme-diary #entries{max-width:none}
+.theme-diary #entries article p{max-width:42em}
+.official-home .portrait-leaf{z-index:1;left:-4%;bottom:24%;transform:translateY(calc(var(--drift,0px) * .38)) rotate(-12deg)}
+.official-home .portrait-spark{transform:translateY(calc(var(--float,0px) * .64)) rotate(9deg)}
+.motion-backdrop i:nth-child(1){top:-17%;left:-11vw;width:clamp(12rem,35vw,31rem);height:clamp(12rem,35vw,31rem);background:#bec9f83d;transform:translateY(var(--sky,0px)) rotate(25deg)}
+.motion-backdrop i:nth-child(2){top:83%;right:-14vw;width:clamp(13rem,39vw,35rem);height:clamp(13rem,39vw,35rem);background:#f3ce784c;transform:translateY(var(--middle,0px)) rotate(-24deg)}
+.motion-backdrop i:nth-child(3){bottom:96%;left:9vw;width:clamp(4rem,10vw,9rem);height:clamp(4rem,10vw,9rem);background:#eb9c8655;transform:translateY(var(--near,0px)) rotate(30deg)}
+.home-room,.notes article,.profile-copy{transform:translateY(var(--entry,0px))}
+@media(max-width:39rem){.official-home .portrait-leaf{width:27%;left:-7%;bottom:29%}.theme-diary #entries article p{max-width:none}}
+@media(prefers-reduced-motion:reduce){
+ .motion-backdrop i{--sky:0px;--middle:0px;--near:0px}
+ .home-room,.notes article,.profile-copy{--entry:0px}
 }
