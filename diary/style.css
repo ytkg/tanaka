@@ -1,0 +1,14 @@
+:root{color-scheme:light;background:#f7f5ee;color:#282820;font-family:system-ui,sans-serif;line-height:1.75}
+body{margin:0}
+main{max-width:41rem;margin:auto;padding:clamp(1.25rem,5vw,3rem)}
+header{padding-block:0 1.7rem;border-bottom:1px solid #cfcdbd}
+h1,h2{font-family:ui-serif,"Hiragino Mincho ProN","Yu Mincho",serif;line-height:1.35;overflow-wrap:anywhere}
+h1{font-size:clamp(1.9rem,6vw,2.9rem);margin:.45em 0 .14em}
+h2{font-size:clamp(1.45rem,5vw,1.95rem);margin:.22em 0 .6em}
+header p{margin:0;color:#575546}
+a{color:#355441;text-underline-offset:.2em}
+nav{padding-block:1.35rem}
+.home,time{font-size:.875rem;color:#575546}
+article{padding-block:1.65rem 2rem;border-bottom:1px solid #cfcdbd}
+article p{line-height:1.95;margin:.75em 0;overflow-wrap:anywhere}
+img{display:block;width:100%;max-width:21rem;height:auto;margin:1.2rem auto 0}
