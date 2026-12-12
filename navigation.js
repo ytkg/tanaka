@@ -93,6 +93,11 @@ document.addEventListener('click',event => {
   event.preventDefault();
   if (url.href === location.href) return;
   positions.set(locationKey,window.scrollY);
+  const next = event.target.closest('.bottom-nav a');
+  const nav = next.closest('.bottom-nav');
+  nav.querySelector('[data-pending]')?.removeAttribute('data-pending');
+  nav.dataset.navigating = '';
+  next.dataset.pending = '';
   navigate(url,{push:true});
 });
 history.scrollRestoration = 'manual';

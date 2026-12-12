@@ -232,3 +232,11 @@ h1,h2,h3,.official-intro h1{font-family:var(--display-font);letter-spacing:-.025
 .profile-gallery-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:.9rem;align-items:start}
 .profile-gallery-grid img{width:100%;max-width:none;margin:0;border-radius:.7rem;height:auto}
 @media(max-width:39rem){.official-home .official-intro{padding-bottom:0}.official-home .portrait-stage{margin-bottom:0}.profile-gallery-grid{grid-template-columns:1fr}}
+.bottom-nav a:nth-child(1){--destination:#f5df8e}
+.bottom-nav a:nth-child(2){--destination:#c5e5ed}
+.bottom-nav a:nth-child(3){--destination:#f9d0c5}
+.bottom-nav a:nth-child(4){--destination:#d6e8bd}
+.bottom-nav a:nth-child(5){--destination:#dfd4f3}
+.bottom-nav a[aria-current],.bottom-nav a[data-pending]{background:var(--destination);color:#26243a}
+.bottom-nav[data-navigating] a[aria-current]:not([data-pending]){background:transparent;color:var(--muted)}
+@media(hover:hover) and (pointer:fine){.bottom-nav a[data-pending]:hover{background:var(--destination);color:#26243a}}
