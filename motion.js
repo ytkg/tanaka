@@ -1,4 +1,6 @@
 const motion = matchMedia('(prefers-reduced-motion: reduce)');
+const stage = document.querySelector('.site-scroll');
+const narrow = matchMedia('(max-width:39rem)');
 const backdrop = document.querySelector('.motion-backdrop');
 const selector = '.official-hero, .chapter, .home-room, #entries article, .notes article, .shelf-grid, .profile-copy';
 let panels = [];
@@ -8,13 +10,15 @@ let queued = false;
 function render() {
   queued = false;
   if (motion.matches) return;
-  const y = Math.max(0, window.scrollY);
-  const height = window.innerHeight;
-  const total = Math.max(1, document.documentElement.scrollHeight - height);
+  const installed = stage && narrow.matches && document.documentElement.hasAttribute('data-installed');
+  const y = Math.max(0, installed ? stage.scrollTop : window.scrollY);
+  const height = installed ? stage.clientHeight : window.innerHeight;
+  const top = installed ? stage.getBoundingClientRect().top : 0;
+  const total = Math.max(1, (installed ? stage.scrollHeight : document.documentElement.scrollHeight) - height);
   const p = Math.min(1, y / total);
   const pending = [...visible].map(panel => {
     const rect = panel.getBoundingClientRect();
-    const amount = Math.min(560, Math.max(0, -rect.top));
+    const amount = Math.min(560, Math.max(0, top - rect.top));
     return [panel, amount];
   });
   backdrop?.style.setProperty('--sky', (p * height * .47) + 'px');
@@ -55,6 +59,7 @@ function connect() {
   schedule();
 }
 addEventListener('scroll', schedule, {passive:true});
+stage?.addEventListener('scroll', schedule, {passive:true});
 addEventListener('resize', schedule, {passive:true});
 motion.addEventListener('change', connect);
 const observedEntries = new MutationObserver(connect);

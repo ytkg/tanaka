@@ -4,6 +4,15 @@ const documents = new Map();
 const positions = new Map();
 let locationKey = location.href;
 let navId = 0;
+const stage = document.querySelector('.site-scroll');
+const narrow = matchMedia('(max-width:39rem)');
+function scroller() {
+  return stage && narrow.matches && document.documentElement.hasAttribute('data-installed') ? stage : window;
+}
+function remember() {
+  const target = scroller();
+  positions.set(locationKey, target === window ? window.scrollY : target.scrollTop);
+}
 
 function isSitePage(url) {
   return url.origin === site.origin && routes.has(url.pathname);
@@ -38,9 +47,9 @@ async function renderPage(url, main) {
 function scrollToPage(url, restore) {
   const id = url.hash.slice(1);
   if (restore && positions.has(url.href)) {
-    window.scrollTo(0,positions.get(url.href));
+    scroller().scrollTo(0,positions.get(url.href));
   } else if (!id || !document.getElementById(id)) {
-    window.scrollTo(0,0);
+    scroller().scrollTo(0,0);
   } else {
     document.getElementById(id).scrollIntoView();
   }
@@ -92,7 +101,7 @@ document.addEventListener('click',event => {
   if (!url) return;
   event.preventDefault();
   if (url.href === location.href) return;
-  positions.set(locationKey,window.scrollY);
+  remember();
   const next = event.target.closest('.bottom-nav a');
   const nav = next.closest('.bottom-nav');
   nav.querySelector('[data-pending]')?.removeAttribute('data-pending');
@@ -101,7 +110,8 @@ document.addEventListener('click',event => {
   navigate(url,{push:true});
 });
 history.scrollRestoration = 'manual';
-addEventListener('scroll', () => positions.set(locationKey, window.scrollY),{passive:true});
+addEventListener('scroll', remember,{passive:true});
+stage?.addEventListener('scroll', remember,{passive:true});
 addEventListener('popstate',() => {
   const url = new URL(location.href);
   if (!isSitePage(url)) {location.reload();return;}
