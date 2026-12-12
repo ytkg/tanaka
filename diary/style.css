@@ -107,7 +107,7 @@ main{padding-bottom:calc(6rem + env(safe-area-inset-bottom, 0px))}
 }
 
 /* One visual language: paper, ink and a colour for each room. */
-:root{--ink:#26243a;--muted:#5d586c;--line:#d8d0bf;--accent:#4d3577;background:#fffaf0}
+:root{--ink:#26243a;--muted:#5d586c;--line:#d8d0bf;--accent:#4d3577;--paper:#fffaf0;background:var(--paper)}
 .theme-home{--panel:#f5df8e;--panel-edge:#dac269;--tab:#f5df8e}
 .theme-diary{--panel:#c5e5ed;--panel-edge:#a1cbd5;--tab:#c5e5ed}
 .theme-notes{--panel:#f9d0c5;--panel-edge:#e3b1a5;--tab:#f9d0c5}
@@ -254,3 +254,10 @@ main{padding-top:clamp(.55rem,1.6vw,1rem)}
 
 /* A small chapter-colour edge ties each card to its heading and footer tab. */
 #entries article,.notes .card,.shelf-record,.profile-copy{border-top:.23rem solid var(--panel-edge)}
+
+/* The installed app's status-bar fade should sample paper, not the first card. */
+@media (display-mode:standalone) and (max-width:39rem){
+ :root{--app-top:1.875rem}
+ body::before{content:"";position:fixed;z-index:11;inset:0 0 auto;height:var(--app-top);background:var(--paper);pointer-events:none}
+ main,.official-home{padding-top:calc(var(--app-top) + .375rem)}
+}
