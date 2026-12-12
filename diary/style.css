@@ -245,11 +245,10 @@ main{padding-top:clamp(.55rem,1.6vw,1rem)}
 #entries,.notes,.profile-grid,.shelf-grid{gap:var(--card-gap)}
 .chapter:has(.chapter-photo){grid-template-columns:minmax(0,1fr) minmax(5rem,33%);padding-bottom:0}
 .chapter:has(.chapter-photo)>div{padding-bottom:clamp(1.15rem,5vw,2.8rem)}
-.chapter-photo{align-self:end;position:relative;margin:0;isolation:isolate}
+.chapter-photo{align-self:end;position:relative;isolation:isolate;width:calc(100% + clamp(1.4rem,7vw,2.75rem));margin:0 0 0 clamp(-.65rem,-2vw,-.35rem)}
 .chapter-photo img{width:100%;margin:0}
-.chapter-photo-diary{width:calc(100% + clamp(1.4rem,7vw,2.75rem));margin-left:clamp(-.65rem,-2vw,-.35rem)}
 .chapter-photo-diary img{max-width:none;max-height:14rem;object-fit:contain;object-position:left bottom}
-.chapter-photo:not(.chapter-photo-diary) img{height:clamp(7rem,23vw,14rem);object-fit:contain;object-position:center bottom}
+.chapter-photo:not(.chapter-photo-diary) img{max-width:none;height:clamp(9.1rem,32vw,15.25rem);object-fit:contain;object-position:center bottom}
 .chapter-photo::before{content:"";position:absolute;z-index:-1;inset:14% 3% 0;border-radius:55% 45% 36% 40%;background:color-mix(in srgb,var(--panel) 38%,#fff4b3);transform:translateY(calc(var(--drift,0px) * .3))}
 .chapter-photo-diary::before{inset:8% 9% 0 16%}
 
