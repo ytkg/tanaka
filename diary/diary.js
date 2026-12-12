@@ -3,7 +3,7 @@ const list = document.querySelector('#entries');
 const feed = new URL('./index.json', import.meta.url);
 const el = (tag, text) => Object.assign(document.createElement(tag), {textContent: text});
 try {
-  const response = await fetch(feed);
+  const response = await fetch(feed, {cache: 'no-cache'});
   if (!response.ok) throw new Error('fetch');
   const {entries} = await response.json();
   for (const entry of [...entries].sort((a, b) => b.date.localeCompare(a.date))) {
