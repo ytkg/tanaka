@@ -258,7 +258,7 @@ main{padding-top:clamp(.55rem,1.6vw,1rem)}
 /* The installed app's wordmark gives its native top blur a steady surface. */
 .app-header{display:none}
 @media(max-width:39rem){
- :root[data-installed]{--app-nav-lift:.8rem}
+ :root[data-installed]{--app-nav-lift:.8rem;scroll-padding-top:2.35rem}
  [data-installed] .app-header{display:grid;place-items:center;position:sticky;top:0;z-index:11;min-height:2.35rem;background:var(--paper);border-bottom:1px solid var(--line)}
  [data-installed] .app-header a{color:var(--ink);font-size:.72rem;font-weight:800;letter-spacing:.18em;line-height:1;text-decoration:none;padding:.5rem 1rem}
  [data-installed] .app-header span{color:var(--accent)}
