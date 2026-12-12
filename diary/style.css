@@ -255,11 +255,13 @@ main{padding-top:clamp(.55rem,1.6vw,1rem)}
 /* A small chapter-colour edge ties each card to its heading and footer tab. */
 #entries article,.notes .card,.shelf-record,.profile-copy{border-top:.23rem solid var(--panel-edge)}
 
-/* Clip the actual scrolling viewport rather than covering the card with a fixed strip. */
+/* The installed app's wordmark gives its native top blur a steady surface. */
+.app-header{display:none}
 @media(max-width:39rem){
- :root[data-installed]{--app-top:1.25rem;--app-nav-lift:.8rem;overflow:hidden}
- [data-installed] .site-scroll{position:fixed;inset:var(--app-top) 0 0;overflow-y:auto;overscroll-behavior:none}
- [data-installed] .motion-backdrop{top:var(--app-top)}
- [data-installed] main{padding-top:.375rem;padding-bottom:calc(6rem + env(safe-area-inset-bottom,0px) + var(--app-nav-lift))}
+ :root[data-installed]{--app-nav-lift:.8rem}
+ [data-installed] .app-header{display:grid;place-items:center;position:sticky;top:0;z-index:11;min-height:2.35rem;background:var(--paper);border-bottom:1px solid var(--line)}
+ [data-installed] .app-header a{color:var(--ink);font-size:.72rem;font-weight:800;letter-spacing:.18em;line-height:1;text-decoration:none;padding:.5rem 1rem}
+ [data-installed] .app-header span{color:var(--accent)}
+ [data-installed] main{padding-bottom:calc(6rem + env(safe-area-inset-bottom,0px) + var(--app-nav-lift))}
  [data-installed] .site-footer{bottom:var(--app-nav-lift)}
 }

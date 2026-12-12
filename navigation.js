@@ -1,19 +1,15 @@
 const site = new URL('./', import.meta.url);
+const appHome = document.querySelector('.app-header a');
+if (appHome) appHome.href = site.href;
 const routes = new Set(['', 'diary/', 'notes/', 'shelf/', 'profile/'].map(path => new URL(path, site).pathname));
 const documents = new Map();
 const positions = new Map();
 let locationKey = location.href;
 let navId = 0;
 let rendering = false;
-const stage = document.querySelector('.site-scroll');
-const narrow = matchMedia('(max-width:39rem)');
-function scroller() {
-  return stage && narrow.matches && document.documentElement.hasAttribute('data-installed') ? stage : window;
-}
 function remember() {
   if (rendering) return;
-  const target = scroller();
-  positions.set(locationKey, target === window ? window.scrollY : target.scrollTop);
+  positions.set(locationKey, window.scrollY);
 }
 
 function isSitePage(url) {
@@ -49,9 +45,9 @@ async function renderPage(url, main) {
 function scrollToPage(url, restore, savedY = positions.get(url.href)) {
   const id = url.hash.slice(1);
   if (restore && savedY !== undefined) {
-    scroller().scrollTo(0,savedY);
+    window.scrollTo(0,savedY);
   } else if (!id || !document.getElementById(id)) {
-    scroller().scrollTo(0,0);
+    window.scrollTo(0,0);
   } else {
     document.getElementById(id).scrollIntoView();
   }
@@ -91,7 +87,7 @@ async function navigate(url, {push = false, restore = false} = {}) {
 }
 
 function menuUrl(target) {
-  const anchor = target instanceof Element && target.closest('.bottom-nav a');
+  const anchor = target instanceof Element && target.closest('.bottom-nav a, .app-header a');
   if (!anchor) return null;
   const url = new URL(anchor.href);
   return isSitePage(url) ? url : null;
@@ -108,7 +104,7 @@ document.addEventListener('click',event => {
   event.preventDefault();
   if (url.href === location.href) return;
   remember();
-  const next = event.target.closest('.bottom-nav a');
+  const next = event.target.closest('.bottom-nav a') || document.querySelector('.bottom-nav a');
   const nav = next.closest('.bottom-nav');
   nav.querySelector('[data-pending]')?.removeAttribute('data-pending');
   nav.dataset.navigating = '';
@@ -117,7 +113,6 @@ document.addEventListener('click',event => {
 });
 history.scrollRestoration = 'manual';
 addEventListener('scroll', remember,{passive:true});
-stage?.addEventListener('scroll', remember,{passive:true});
 addEventListener('popstate',() => {
   const url = new URL(location.href);
   if (!isSitePage(url)) {location.reload();return;}
