@@ -1,5 +1,6 @@
-const status = document.querySelector('#status');
-const list = document.querySelector('#entries');
+export async function renderDiary(root) {
+const status = root.querySelector('#status');
+const list = root.querySelector('#entries');
 const feed = new URL('./index.json', import.meta.url);
 const el = (tag, text) => Object.assign(document.createElement(tag), {textContent: text});
 try {
@@ -57,7 +58,7 @@ try {
     list.append(article);
   }
   status.textContent = entries.length ? '' : 'まだ日記はありません。';
-  if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
 } catch {
   status.textContent = '日記を読み込めませんでした。時間をおいて開き直してください。';
+}
 }

@@ -1,6 +1,7 @@
-const status = document.querySelector('#recent-status');
-const list = document.querySelector('#recent-entries');
-const lead = document.querySelector('#lead-story');
+export async function renderHome(root) {
+const status = root.querySelector('#recent-status');
+const list = root.querySelector('#recent-entries');
+const lead = root.querySelector('#lead-story');
 const el = (tag, text) => Object.assign(document.createElement(tag), {textContent:text});
 const href = entry => './diary/#' + encodeURIComponent(entry.id);
 function dateLabel(entry) {
@@ -32,4 +33,5 @@ try {
   status.textContent = first ? '' : 'まだ日記はありません。';
 } catch {
   status.textContent = '最近の日記を読み込めませんでした。';
+}
 }

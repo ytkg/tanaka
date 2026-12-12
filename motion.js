@@ -59,6 +59,12 @@ function connect() {
 addEventListener('scroll', schedule, {passive:true});
 addEventListener('resize', schedule, {passive:true});
 motion.addEventListener('change', connect);
-const entries = document.querySelector('#entries');
-if (entries) new MutationObserver(connect).observe(entries, {childList:true});
-connect();
+const observedEntries = new MutationObserver(connect);
+function bindPage() {
+  observedEntries.disconnect();
+  const entries = document.querySelector('#entries');
+  if (entries) observedEntries.observe(entries, {childList:true});
+  connect();
+}
+addEventListener('tanaka:navigate', bindPage);
+bindPage();
