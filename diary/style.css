@@ -61,9 +61,6 @@ main{padding-bottom:calc(6rem + env(safe-area-inset-bottom, 0px))}
 .official-intro h1{font-family:ui-serif,"Hiragino Mincho ProN","Yu Mincho",serif;font-size:clamp(3.35rem,12vw,6.9rem);font-weight:700;line-height:1;letter-spacing:-.075em}
 .official-intro h1 span{color:#baa4ce}
 .official-intro p:not(.kicker){margin:1.05rem 0 .9rem;color:#e5dce9;line-height:1.65}
-.official-primary{display:inline-flex;gap:.55rem;color:#f9f5fb;text-decoration:none;border-bottom:1px solid #9e8dad;padding:.12rem 0;font-size:.84rem;font-weight:650}
-.official-primary:hover{border-color:#fff}
-.official-primary:focus-visible{outline-color:#fff}
 .official-news,.official-links{margin-bottom:clamp(1.8rem,6vw,3rem)}
 .official-home .section-line{padding-bottom:.6rem;margin-bottom:0;border-bottom:1px solid #d9d5e0}
 .official-links h2{margin-bottom:.75rem}
@@ -82,9 +79,6 @@ main{padding-bottom:calc(6rem + env(safe-area-inset-bottom, 0px))}
 .official-intro .kicker{color:#51442a}
 .official-intro h1 span{color:#67429b}
 .official-intro p:not(.kicker){color:#382e22}
-.official-primary{color:#241c2d;border-color:#72598d}
-.official-primary:hover{background:#fff5}
-.official-primary:focus-visible{outline-color:#67429b}
 .portrait-stage{position:relative;isolation:isolate;width:min(100%,23rem);margin:0 auto;align-self:end}
 .portrait-stage .tanaka-portrait{position:relative;width:84%;max-width:none;margin:0 auto;filter:drop-shadow(0 .5rem .4rem #29243a25)}
 .portrait-stage figcaption{position:absolute;bottom:.55rem;right:0;background:#fff9e8;border:1px solid #342845;padding:.16rem .43rem;color:#352b45;font-size:.66rem;line-height:1.35}
@@ -158,8 +152,6 @@ body{isolation:isolate}
 .official-home .official-intro .kicker,.official-home .official-intro p:not(.kicker){color:#f5f4ff}
 .official-home .official-intro h1{font-size:clamp(4rem,15.5vw,9rem)}
 .official-home .official-intro h1 span{color:#e9ed8c}
-.official-home .official-primary{color:#fffde3;border-color:#d8df89}
-.official-home .official-primary:focus-visible{outline-color:#fff}
 .official-home .portrait-stage{width:min(115%,26rem);margin-right:-.7rem}
 .official-home .portrait-paper{background:#e7e986;border:1px solid #22244640;transform:translateY(var(--drift,0px)) rotate(-13deg)}
 .official-home .portrait-spark{top:8%;right:-5%}

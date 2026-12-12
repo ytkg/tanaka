@@ -15,8 +15,7 @@ try {
   const {entries} = await response.json();
   const [first, ...more] = [...entries].sort((a,b) => b.date.localeCompare(a.date)).slice(0,3);
   if (first) {
-    const points = Array.from(first.body.split('\n')[0]);
-    const excerpt = points.slice(0,70).join('') + (points.length > 70 ? '…' : '');
+    const excerpt = first.body.trim().split(/\n\s*\n/)[0];
     lead.href = href(first);
     const kind = el('span', '新しい日記');
     kind.className = 'story-tag';

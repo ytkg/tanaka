@@ -34,7 +34,7 @@ function loadPage(url) {
 }
 async function renderPage(url, main) {
   if (url.pathname === site.pathname) {
-    const {renderHome} = await import('./home.js?v=17');
+    const {renderHome} = await import('./home.js?v=18');
     await renderHome(main);
   }
   if (url.pathname === new URL('diary/', site).pathname) {
