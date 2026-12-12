@@ -135,10 +135,6 @@ main{max-width:58rem;padding-top:clamp(1rem,4vw,2rem)}
 .notes .card h2{margin-bottom:.58rem}
 .shelf-photo{background:#eef3e6}
 .shelf-record{border-top:.23rem solid #aac68e}
-.profile-chapter{grid-template-columns:minmax(0,1.4fr) minmax(6rem,.7fr)}
-.profile-portrait{margin:0;position:relative;justify-self:center;width:min(100%,13.5rem)}
-.profile-portrait::before{content:"";position:absolute;inset:14% 0 3%;background:#f5df8e;border-radius:48% 42% 35% 42%;transform:translateY(var(--drift,0px)) rotate(-9deg)}
-.profile-portrait img{position:relative;width:88%;margin:0 auto}
 .profile-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr));gap:1rem}
 .profile-copy p{line-height:1.75}
 .profile-list{padding:0;margin:0;list-style:none}
@@ -146,8 +142,8 @@ main{max-width:58rem;padding-top:clamp(1rem,4vw,2rem)}
 .bottom-nav{grid-template-columns:repeat(5,minmax(0,1fr));max-width:29rem;background:#fffdf7;border-color:#d8d0bf;box-shadow:0 .2rem .8rem #30284815}
 .bottom-nav a{font-size:clamp(.59rem,2.55vw,.76rem)}
 .bottom-nav a[aria-current]{background:var(--tab);color:#26243a}
-@media(max-width:360px){.site-footer{padding-inline:.45rem}.bottom-nav{gap:0}.chapter{grid-template-columns:minmax(0,1fr) 3.7rem}.profile-chapter{grid-template-columns:minmax(0,1fr) 6rem}}
-@media(prefers-reduced-motion:reduce){.chapter::before,.chapter-figure,.profile-portrait::before,.portrait-paper,.portrait-spark,.portrait-leaf{--drift:0px;--float:0px}}
+@media(max-width:360px){.site-footer{padding-inline:.45rem}.bottom-nav{gap:0}.chapter{grid-template-columns:minmax(0,1fr) 3.7rem}}
+@media(prefers-reduced-motion:reduce){.chapter::before,.chapter-photo::before,.chapter-figure,.portrait-paper,.portrait-spark,.portrait-leaf{--drift:0px;--float:0px}}
 
 /* An editorial front, with the rooms in navigation order. */
 body{isolation:isolate}
@@ -222,9 +218,9 @@ h1,h2,h3,.official-intro h1{font-family:var(--display-font);letter-spacing:-.025
 .home-room{background:color-mix(in srgb,var(--room) 71%,transparent)}
 .bottom-nav a[aria-current]{background:#e9e2fa;color:#38286a}
 @media(hover:hover) and (pointer:fine){.bottom-nav a:not([aria-current]):hover{background:#f3efe7;color:var(--ink)}}
-.official-home .official-hero,.profile-chapter{padding-bottom:0}
-.official-home .official-intro,.profile-chapter>div{padding-bottom:clamp(1.25rem,4vw,2.65rem)}
-.official-home .portrait-stage,.profile-portrait{align-self:end;margin-bottom:0}
+.official-home .official-hero{padding-bottom:0}
+.official-home .official-intro{padding-bottom:clamp(1.25rem,4vw,2.65rem)}
+.official-home .portrait-stage{align-self:end;margin-bottom:0}
 .official-home .tanaka-portrait{filter:none}
 @media(max-width:39rem){.official-home .official-intro{padding-bottom:0}.official-home .portrait-stage{margin-bottom:0}}
 .bottom-nav a:nth-child(1){--destination:#f5df8e}
@@ -247,14 +243,15 @@ main{padding-top:clamp(.55rem,1.6vw,1rem)}
 .official-home .official-hero,.home-room,.chapter{margin-bottom:var(--card-gap)}
 .home-room:last-child{margin-bottom:0}
 #entries,.notes,.profile-grid,.shelf-grid{gap:var(--card-gap)}
-.chapter:has(.chapter-photo){grid-template-columns:minmax(0,1fr) minmax(5rem,31%);padding-bottom:0}
+.chapter:has(.chapter-photo){grid-template-columns:minmax(0,1fr) minmax(5rem,33%);padding-bottom:0}
 .chapter:has(.chapter-photo)>div{padding-bottom:clamp(1.15rem,5vw,2.8rem)}
 .chapter-photo{align-self:end;position:relative;margin:0;isolation:isolate}
 .chapter-photo img{width:100%;margin:0}
-.theme-diary .chapter:has(.chapter-photo){grid-template-columns:minmax(0,1fr) minmax(5rem,33%)}
 .chapter-photo-diary{width:calc(100% + clamp(.85rem,3.6vw,2.25rem))}
 .chapter-photo-diary img{max-width:none;max-height:14rem;object-fit:contain;object-position:left bottom}
-.chapter-photo-shelf img,.chapter-photo-notes img{height:clamp(7rem,23vw,14rem);object-fit:contain;object-position:center bottom}
-.chapter-photo-shelf::before,.chapter-photo-notes::before{content:"";position:absolute;z-index:-1;inset:14% 3% 0;border-radius:55% 45% 36% 40%;background:#f5df8e}
+.chapter-photo:not(.chapter-photo-diary) img{height:clamp(7rem,23vw,14rem);object-fit:contain;object-position:center bottom}
+.chapter-photo::before{content:"";position:absolute;z-index:-1;inset:14% 3% 0;border-radius:55% 45% 36% 40%;background:color-mix(in srgb,var(--panel) 38%,#fff4b3);transform:translateY(calc(var(--drift,0px) * .3))}
+.chapter-photo-diary::before{inset:8% 9% 0 16%}
 
-.chapter-photo-notes::before{background:#fff0b0;border-radius:48% 52% 42% 38%}
+/* A small chapter-colour edge ties each card to its heading and footer tab. */
+#entries article,.notes .card,.shelf-record,.profile-copy{border-top:.23rem solid var(--panel-edge)}
