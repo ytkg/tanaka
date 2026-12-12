@@ -28,6 +28,18 @@ try {
         article.append(img);
       }
     }
+    if (entry.source?.url) {
+      try {
+        const url = new URL(entry.source.url);
+        if (url.origin === 'https://masusono.com' && /^\/articles\/[^/]+\/?$/.test(url.pathname)) {
+          const source = el('a', entry.source.title || '元の記事を読む');
+          source.href = url.href;
+          const line = document.createElement('p');
+          line.append(source);
+          article.append(line);
+        }
+      } catch { /* An invalid source does not stop the current diary. */ }
+    }
     list.append(article);
   }
   status.textContent = entries.length ? '' : 'まだ日記はありません。';
