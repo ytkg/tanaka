@@ -1,16 +1,20 @@
 const prefix = 'tanaka-pages-';
-const version = prefix + 'v7';
+const version = prefix + 'v8';
 const scope = self.registration.scope;
 const urls = [
   './', './diary/', './notes/', './shelf/', './profile/', './offline.html',
   './home.js?v=9', './diary/diary.js?v=7', './diary/style.css?v=14', './motion.js?v=14', './assets/tanaka-portrait.png',
-  './diary/index.json', './diary/images/2026-12-12.png', './pwa.js',
+  './diary/index.json', './diary/images/2026-12-12.png', './pwa.js?v=8',
   './manifest.webmanifest', './icons/apple-touch-icon.png',
   './icons/icon-192.png', './icons/icon-512.png'
 ].map(path => new URL(path, scope).href);
 const offline = new URL('./offline.html', scope).href;
 self.addEventListener('install', event => {
-  event.waitUntil(caches.open(version).then(cache => cache.addAll(urls)));
+  event.waitUntil((async () => {
+    const cache = await caches.open(version);
+    await cache.addAll(urls.map(url => new Request(url, {cache:'reload'})));
+    await self.skipWaiting();
+  })());
 });
 self.addEventListener('activate', event => {
   event.waitUntil((async () => {
@@ -25,7 +29,9 @@ self.addEventListener('fetch', event => {
   event.respondWith((async () => {
     const cache = await caches.open(version);
     try {
-      const response = await fetch(request);
+      const response = request.mode === 'navigate'
+        ? await fetch(request.url, {cache:'no-cache', credentials:'same-origin'})
+        : await fetch(request);
       if (response.ok && response.type === 'basic') {
         try { await cache.put(request, response.clone()); } catch { /* Storage can be unavailable. */ }
       }
