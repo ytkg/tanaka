@@ -247,7 +247,7 @@ main{padding-top:clamp(.55rem,1.6vw,1rem)}
 .chapter:has(.chapter-photo)>div{padding-bottom:clamp(1.15rem,5vw,2.8rem)}
 .chapter-photo{align-self:end;position:relative;margin:0;isolation:isolate}
 .chapter-photo img{width:100%;margin:0}
-.chapter-photo-diary{width:calc(100% + clamp(.85rem,3.6vw,2.25rem))}
+.chapter-photo-diary{width:calc(100% + clamp(1.4rem,7vw,2.75rem));margin-left:clamp(-.65rem,-2vw,-.35rem)}
 .chapter-photo-diary img{max-width:none;max-height:14rem;object-fit:contain;object-position:left bottom}
 .chapter-photo:not(.chapter-photo-diary) img{height:clamp(7rem,23vw,14rem);object-fit:contain;object-position:center bottom}
 .chapter-photo::before{content:"";position:absolute;z-index:-1;inset:14% 3% 0;border-radius:55% 45% 36% 40%;background:color-mix(in srgb,var(--panel) 38%,#fff4b3);transform:translateY(calc(var(--drift,0px) * .3))}
