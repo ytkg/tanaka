@@ -52,3 +52,25 @@ main{padding-bottom:calc(6rem + env(safe-area-inset-bottom, 0px))}
 .bottom-nav a{display:grid;place-items:center;align-content:center;gap:.14rem;min-height:3.05rem;border-radius:.75rem;font-size:clamp(.65rem,2.9vw,.78rem);line-height:1.15;text-align:center;color:var(--muted);font-weight:650;text-decoration:none;white-space:nowrap}
 .bottom-nav a[aria-current],.bottom-nav a:hover{background:#efebff;color:#4d32b8}
 .bottom-nav svg{width:1.15rem;height:1.15rem}
+.official-home{max-width:60rem;padding-top:1.15rem}
+.official-home [hidden]{display:none}
+.official-hero{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:flex-end;min-height:clamp(17rem,43vw,24rem);padding:clamp(1.35rem,6vw,3.3rem);margin-bottom:2.75rem;border-radius:1.45rem;color:#fff;background:linear-gradient(126deg,#161323 15%,#39265f 68%,#6b49d4)}
+.official-wordmark{position:absolute;z-index:-1;right:clamp(-1rem,1vw,2rem);top:50%;transform:translateY(-49%);font-size:clamp(15rem,47vw,29rem);font-weight:850;line-height:.8;letter-spacing:-.1em;color:#e5d6ff20;pointer-events:none}
+.official-intro{min-width:0}
+.kicker{margin:0 0 .5rem;color:#5944a2;font-size:.73rem;font-weight:800;letter-spacing:.15em}
+.official-intro .kicker{color:#efdeff}
+.official-intro .kicker span{margin-left:.4rem;color:#d1c8de}
+.official-intro h1{font-size:clamp(3.5rem,14vw,7.4rem);line-height:.98;letter-spacing:-.08em}
+.official-intro h1 span{color:#c4a7ff}
+.official-intro p:not(.kicker){margin:.85rem 0 1.15rem;color:#f1ebf8;line-height:1.65}
+.official-primary{display:inline-flex;gap:.6rem;padding:.54rem .87rem;border:1px solid #ffffff61;border-radius:10rem;color:white;text-decoration:none;font-weight:650;font-size:.85rem}
+.official-primary:hover{background:#ffffff26}
+.official-primary:focus-visible{outline-color:#fff}
+.official-news,.official-links{margin-bottom:2.5rem}
+.official-links h2{margin-bottom:.8rem}
+.lead-story{display:block;color:var(--ink);text-decoration:none;margin-bottom:.65rem}
+.lead-story:hover{border-color:var(--accent)}
+.lead-story h3{font-size:clamp(1.45rem,5vw,2.05rem);line-height:1.28;margin:.55rem 0}
+.lead-story p{margin:.4rem 0 .75rem;color:var(--muted);overflow-wrap:anywhere}
+.lead-story>span:last-child{font-size:.82rem;font-weight:750;color:var(--accent)}
+.story-tag{display:inline-block;padding:.15rem .55rem;border-radius:10rem;margin-right:.6rem;background:#f0ebff;color:#4d32b8;font-size:.74rem;font-weight:750}
