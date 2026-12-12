@@ -4,12 +4,14 @@ const documents = new Map();
 const positions = new Map();
 let locationKey = location.href;
 let navId = 0;
+let rendering = false;
 const stage = document.querySelector('.site-scroll');
 const narrow = matchMedia('(max-width:39rem)');
 function scroller() {
   return stage && narrow.matches && document.documentElement.hasAttribute('data-installed') ? stage : window;
 }
 function remember() {
+  if (rendering) return;
   const target = scroller();
   positions.set(locationKey, target === window ? window.scrollY : target.scrollTop);
 }
@@ -44,10 +46,10 @@ async function renderPage(url, main) {
     await renderDiary(main);
   }
 }
-function scrollToPage(url, restore) {
+function scrollToPage(url, restore, savedY = positions.get(url.href)) {
   const id = url.hash.slice(1);
-  if (restore && positions.has(url.href)) {
-    scroller().scrollTo(0,positions.get(url.href));
+  if (restore && savedY !== undefined) {
+    scroller().scrollTo(0,savedY);
   } else if (!id || !document.getElementById(id)) {
     scroller().scrollTo(0,0);
   } else {
@@ -56,6 +58,8 @@ function scrollToPage(url, restore) {
 }
 async function navigate(url, {push = false, restore = false} = {}) {
   const ticket = ++navId;
+  const savedY = positions.get(url.href);
+  rendering = true;
   try {
     const page = await loadPage(url);
     if (ticket !== navId) return;
@@ -67,7 +71,7 @@ async function navigate(url, {push = false, restore = false} = {}) {
     document.body.className = page.body.className;
     document.title = page.title;
     locationKey = url.href;
-    scrollToPage(url,restore);
+    scrollToPage(url,restore,savedY);
     window.dispatchEvent(new Event('tanaka:navigate'));
     if (push) {
       const heading = main.querySelector('h1') || main;
@@ -75,12 +79,14 @@ async function navigate(url, {push = false, restore = false} = {}) {
       heading.focus({preventScroll:true});
     }
     try { await renderPage(url, main); } catch { /* The normal URL remains directly loadable. */ }
-    if (ticket === navId && (url.hash || restore)) scrollToPage(url,restore);
+    if (ticket === navId && (url.hash || restore)) scrollToPage(url,restore,savedY);
   } catch {
     if (ticket === navId) {
       if (push) location.assign(url.href);
       else location.reload();
     }
+  } finally {
+    if (ticket === navId) {rendering = false; remember();}
   }
 }
 
