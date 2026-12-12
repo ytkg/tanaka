@@ -8,6 +8,7 @@ try {
   const {entries} = await response.json();
   for (const entry of [...entries].sort((a, b) => b.date.localeCompare(a.date))) {
     const article = document.createElement('article');
+    article.id = entry.id;
     const date = el('time', entry.date.replaceAll('-', '.'));
     date.dateTime = entry.date;
     article.append(date, el('h2', entry.title));
@@ -30,6 +31,7 @@ try {
     list.append(article);
   }
   status.textContent = entries.length ? '' : 'まだ日記はありません。';
+  if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
 } catch {
   status.textContent = '日記を読み込めませんでした。時間をおいて開き直してください。';
 }
