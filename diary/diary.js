@@ -31,7 +31,8 @@ try {
     if (entry.source?.url) {
       try {
         const url = new URL(entry.source.url);
-        if (url.origin === 'https://masusono.com' && /^\/articles\/[^/]+\/?$/.test(url.pathname)) {
+        const isArticle = url.origin === 'https://masusono.com' && /^\/articles\/[^/]+\/?$/.test(url.pathname);
+        if (isArticle || url.href === 'https://caudex-days.com/') {
           const source = el('a', entry.source.title || '元の記事を読む');
           source.href = url.href;
           const line = document.createElement('p');
