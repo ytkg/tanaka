@@ -228,10 +228,7 @@ h1,h2,h3,.official-intro h1{font-family:var(--display-font);letter-spacing:-.025
 .official-home .official-intro,.profile-chapter>div{padding-bottom:clamp(1.25rem,4vw,2.65rem)}
 .official-home .portrait-stage,.profile-portrait{align-self:end;margin-bottom:0}
 .official-home .tanaka-portrait{filter:none}
-.profile-gallery{margin-top:clamp(1.5rem,4vw,3rem)}
-.profile-gallery-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:.9rem;align-items:start}
-.profile-gallery-grid img{width:100%;max-width:none;margin:0;border-radius:.7rem;height:auto}
-@media(max-width:39rem){.official-home .official-intro{padding-bottom:0}.official-home .portrait-stage{margin-bottom:0}.profile-gallery-grid{grid-template-columns:1fr}}
+@media(max-width:39rem){.official-home .official-intro{padding-bottom:0}.official-home .portrait-stage{margin-bottom:0}}
 .bottom-nav a:nth-child(1){--destination:#f5df8e}
 .bottom-nav a:nth-child(2){--destination:#c5e5ed}
 .bottom-nav a:nth-child(3){--destination:#f9d0c5}
@@ -240,3 +237,6 @@ h1,h2,h3,.official-intro h1{font-family:var(--display-font);letter-spacing:-.025
 .bottom-nav a[aria-current],.bottom-nav a[data-pending]{background:var(--destination);color:#26243a}
 .bottom-nav[data-navigating] a[aria-current]:not([data-pending]){background:transparent;color:var(--muted)}
 @media(hover:hover) and (pointer:fine){.bottom-nav a[data-pending]:hover{background:var(--destination);color:#26243a}}
+
+.profile-story-pic{display:block;width:100%;height:auto;max-width:none;margin:.95rem 0 0;border-radius:.56rem}
+.profile-story-plant{width:min(100%,15rem);aspect-ratio:1/1;object-fit:cover;object-position:center 33%}
