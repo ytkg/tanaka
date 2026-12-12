@@ -52,25 +52,27 @@ main{padding-bottom:calc(6rem + env(safe-area-inset-bottom, 0px))}
 .bottom-nav a{display:grid;place-items:center;align-content:center;gap:.14rem;min-height:3.05rem;border-radius:.75rem;font-size:clamp(.65rem,2.9vw,.78rem);line-height:1.15;text-align:center;color:var(--muted);font-weight:650;text-decoration:none;white-space:nowrap}
 .bottom-nav a[aria-current],.bottom-nav a:hover{background:#efebff;color:#4d32b8}
 .bottom-nav svg{width:1.15rem;height:1.15rem}
-.official-home{max-width:60rem;padding-top:1.15rem}
+.official-home{max-width:56rem;padding-top:clamp(.8rem,3vw,1.5rem)}
 .official-home [hidden]{display:none}
-.official-hero{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:flex-end;min-height:clamp(17rem,43vw,24rem);padding:clamp(1.35rem,6vw,3.3rem);margin-bottom:2.75rem;border-radius:1.45rem;color:#fff;background:linear-gradient(126deg,#161323 15%,#39265f 68%,#6b49d4)}
-.official-wordmark{position:absolute;z-index:-1;right:clamp(-1rem,1vw,2rem);top:50%;transform:translateY(-49%);font-size:clamp(15rem,47vw,29rem);font-weight:850;line-height:.8;letter-spacing:-.1em;color:#e5d6ff20;pointer-events:none}
+.official-hero{display:flex;align-items:center;min-height:clamp(17rem,40vw,24rem);padding:clamp(1.6rem,7vw,4.6rem);margin-bottom:clamp(2rem,6vw,4rem);background:#211d29;color:#faf8fc;border-radius:.28rem}
 .official-intro{min-width:0}
-.kicker{margin:0 0 .5rem;color:#5944a2;font-size:.73rem;font-weight:800;letter-spacing:.15em}
-.official-intro .kicker{color:#efdeff}
-.official-intro .kicker span{margin-left:.4rem;color:#d1c8de}
-.official-intro h1{font-size:clamp(3.5rem,14vw,7.4rem);line-height:.98;letter-spacing:-.08em}
-.official-intro h1 span{color:#c4a7ff}
-.official-intro p:not(.kicker){margin:.85rem 0 1.15rem;color:#f1ebf8;line-height:1.65}
-.official-primary{display:inline-flex;gap:.6rem;padding:.54rem .87rem;border:1px solid #ffffff61;border-radius:10rem;color:white;text-decoration:none;font-weight:650;font-size:.85rem}
-.official-primary:hover{background:#ffffff26}
+.official-intro .kicker{margin:0 0 .95rem;color:#d5cbdf;font-size:.68rem;font-weight:650;letter-spacing:.24em}
+.official-intro h1{font-family:ui-serif,"Hiragino Mincho ProN","Yu Mincho",serif;font-size:clamp(3.35rem,12vw,6.9rem);font-weight:700;line-height:1;letter-spacing:-.075em}
+.official-intro h1 span{color:#baa4ce}
+.official-intro p:not(.kicker){margin:1.05rem 0 .9rem;color:#e5dce9;line-height:1.65}
+.official-primary{display:inline-flex;gap:.55rem;color:#f9f5fb;text-decoration:none;border-bottom:1px solid #9e8dad;padding:.12rem 0;font-size:.84rem;font-weight:650}
+.official-primary:hover{border-color:#fff}
 .official-primary:focus-visible{outline-color:#fff}
-.official-news,.official-links{margin-bottom:2.5rem}
-.official-links h2{margin-bottom:.8rem}
-.lead-story{display:block;color:var(--ink);text-decoration:none;margin-bottom:.65rem}
-.lead-story:hover{border-color:var(--accent)}
-.lead-story h3{font-size:clamp(1.45rem,5vw,2.05rem);line-height:1.28;margin:.55rem 0}
-.lead-story p{margin:.4rem 0 .75rem;color:var(--muted);overflow-wrap:anywhere}
-.lead-story>span:last-child{font-size:.82rem;font-weight:750;color:var(--accent)}
-.story-tag{display:inline-block;padding:.15rem .55rem;border-radius:10rem;margin-right:.6rem;background:#f0ebff;color:#4d32b8;font-size:.74rem;font-weight:750}
+.official-news,.official-links{margin-bottom:clamp(1.8rem,6vw,3rem)}
+.official-home .section-line{padding-bottom:.6rem;margin-bottom:0;border-bottom:1px solid #d9d5e0}
+.official-links h2{margin-bottom:.75rem}
+.official-home .card{border-radius:0;border:0;box-shadow:none;background:none}
+.official-home .lead-story{display:block;color:var(--ink);text-decoration:none;margin:0;padding:1.06rem 0 .9rem;border-bottom:1px solid var(--line)}
+.lead-story:hover h3{text-decoration:underline;text-underline-offset:.16em}
+.lead-story h3{font-size:clamp(1.5rem,5vw,2.2rem);line-height:1.22;margin:.35rem 0}
+.lead-story p{margin:.45rem 0 .62rem;color:var(--muted);overflow-wrap:anywhere}
+.lead-story>span:last-child{font-size:.82rem;font-weight:700;color:#56446b}
+.story-tag{display:inline;margin-right:.7rem;color:#56446b;font-size:.73rem;font-weight:700}
+.official-home .recent{padding-inline:0}
+.official-home .destination{border-top:1px solid #d9d5e0;padding:1rem 0}
+.official-home .destination:hover h3{text-decoration:underline;text-underline-offset:.15em}
