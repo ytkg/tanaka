@@ -256,8 +256,9 @@ main{padding-top:clamp(.55rem,1.6vw,1rem)}
 #entries article,.notes .card,.shelf-record,.profile-copy{border-top:.23rem solid var(--panel-edge)}
 
 /* The installed app's status-bar fade should sample paper, not the first card. */
-@media (display-mode:standalone) and (max-width:39rem){
- :root{--app-top:1.875rem}
- body::before{content:"";position:fixed;z-index:11;inset:0 0 auto;height:var(--app-top);background:var(--paper);pointer-events:none}
- main,.official-home{padding-top:calc(var(--app-top) + .375rem)}
+@media(max-width:39rem){
+ :root[data-installed]{--app-top:1.875rem;--app-nav-lift:.8rem}
+ [data-installed] body::before{content:"";position:fixed;z-index:11;inset:0 0 auto;height:var(--app-top);background:var(--paper);pointer-events:none}
+ [data-installed] main{padding-top:calc(var(--app-top) + .375rem);padding-bottom:calc(6rem + env(safe-area-inset-bottom,0px) + var(--app-nav-lift))}
+ [data-installed] .site-footer{bottom:var(--app-nav-lift)}
 }
