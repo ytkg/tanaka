@@ -214,3 +214,8 @@ h1,h2,h3,.official-intro h1{font-family:var(--display-font);letter-spacing:-.025
  .motion-backdrop i{--sky:0px;--middle:0px;--near:0px}
  .home-room,.notes article,.profile-copy{--entry:0px}
 }
+
+/* Let the large moving shapes show through the card, not through the text. */
+#entries article,.notes .card,.profile-copy,.shelf-record{background:rgba(255,254,250,.76)}
+.shelf-photo{background:rgba(238,243,230,.80)}
+.home-room{background:color-mix(in srgb,var(--room) 83%,transparent)}
