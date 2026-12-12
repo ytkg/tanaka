@@ -76,3 +76,31 @@ main{padding-bottom:calc(6rem + env(safe-area-inset-bottom, 0px))}
 .official-home .recent{padding-inline:0}
 .official-home .destination{border-top:1px solid #d9d5e0;padding:1rem 0}
 .official-home .destination:hover h3{text-decoration:underline;text-underline-offset:.15em}
+/* A single portrait, with original drawn shapes as the moving layer. */
+.official-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:clamp(1rem,3vw,2rem);padding:clamp(1.45rem,5.5vw,3.6rem);border:1px solid #e3d4a0;border-radius:.6rem;background:#f5df8e;color:#211d29}
+.official-intro .kicker{color:#51442a}
+.official-intro h1 span{color:#67429b}
+.official-intro p:not(.kicker){color:#382e22}
+.official-primary{color:#241c2d;border-color:#72598d}
+.official-primary:hover{background:#fff5}
+.official-primary:focus-visible{outline-color:#67429b}
+.portrait-stage{position:relative;isolation:isolate;width:min(100%,23rem);margin:0 auto;align-self:end}
+.portrait-stage .tanaka-portrait{position:relative;width:84%;max-width:none;margin:0 auto;filter:drop-shadow(0 .5rem .4rem #29243a25)}
+.portrait-stage figcaption{position:absolute;bottom:.55rem;right:0;background:#fff9e8;border:1px solid #342845;padding:.16rem .43rem;color:#352b45;font-size:.66rem;line-height:1.35}
+.portrait-decor{position:absolute;inset:.35rem 0 .8rem;z-index:-1;pointer-events:none}
+.portrait-paper{position:absolute;top:11%;right:3%;width:88%;height:81%;transform:rotate(-8deg);border-radius:48% 45% 37% 43%;background:#a7d9e2}
+.portrait-spark,.portrait-leaf{position:absolute;width:24%;height:auto}
+.portrait-spark{right:-2%;top:1%;transform:rotate(9deg)}
+.portrait-leaf{left:-1%;bottom:5%;transform:rotate(-12deg)}
+@media(max-width:39rem){
+ .official-hero{grid-template-columns:1fr;gap:.95rem;padding-bottom:0}
+ .portrait-stage{width:min(87%,17rem);margin-bottom:.75rem}
+ .portrait-stage .tanaka-portrait{width:80%;max-height:17.5rem;object-fit:contain;object-position:bottom}
+ .portrait-stage figcaption{bottom:.22rem}
+}
+@media(prefers-reduced-motion:no-preference){
+ @supports(animation-timeline:scroll()){
+  .portrait-decor{animation:portrait-drift both linear;animation-timeline:scroll(root block);animation-range:0px 470px}
+  @keyframes portrait-drift{from{transform:translateY(0)}to{transform:translateY(36px)}}
+ }
+}
