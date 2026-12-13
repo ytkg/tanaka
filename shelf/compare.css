@@ -1,0 +1,48 @@
+.shelf-compare > input {
+  position:absolute;
+  width:1px;
+  height:1px;
+  clip-path:inset(50%);
+}
+.shelf-compare-options {
+  display:flex;
+  justify-content:center;
+  gap:.25rem;
+  margin-bottom:.65rem;
+}
+.shelf-compare-options label {
+  display:grid;
+  place-items:center;
+  min-width:5.25rem;
+  min-height:44px;
+  padding:.3rem .75rem;
+  border:1px solid var(--panel-edge);
+  border-radius:.7rem;
+  cursor:pointer;
+  font-size:.875rem;
+  font-weight:700;
+}
+#shelf-latest:checked ~ .shelf-compare-options label[for=shelf-latest],
+#shelf-sprout:checked ~ .shelf-compare-options label[for=shelf-sprout] {
+  background:var(--panel);
+  color:var(--ink);
+}
+#shelf-latest:focus-visible ~ .shelf-compare-options label[for=shelf-latest],
+#shelf-sprout:focus-visible ~ .shelf-compare-options label[for=shelf-sprout] {
+  outline:2px solid var(--accent);
+  outline-offset:2px;
+}
+.shelf-compare-frame {
+  width:min(100%,21rem);
+  aspect-ratio:1238 / 1999;
+  margin-inline:auto;
+}
+.shelf-compare-frame img {
+  width:100%;
+  height:100%;
+  object-fit:contain;
+}
+#shelf-latest:checked ~ * .shelf-sprout,
+#shelf-sprout:checked ~ * .shelf-latest {
+  display:none;
+}
