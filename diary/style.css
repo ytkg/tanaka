@@ -44,6 +44,7 @@ img{display:block;width:100%;max-width:21rem;height:auto;margin:1.2rem auto 0}
 .shelf-record dl div{display:flex;justify-content:space-between;gap:.75rem;padding:.42rem 0;border-bottom:1px solid var(--line)}
 .shelf-record dt{color:var(--muted)}
 .shelf-record dd{margin:0;text-align:right}
+.shelf-record p time{font-size:inherit}
 .plant{font-weight:750}
 .plant-photo{width:min(78%,15rem);max-width:none;margin:.55rem auto .85rem}
 @media(min-width:40rem){.shelf-grid{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}}
