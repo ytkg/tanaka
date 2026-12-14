@@ -15,7 +15,7 @@ h2{font-size:clamp(1.23rem,4.7vw,1.75rem);margin:.25rem 0 .75rem}
 #entries article,.card{background:#fff;border:1px solid var(--line);border-radius:1.05rem;padding:clamp(1.05rem,4.3vw,2rem);box-shadow:0 .25rem 1rem #21214207}
 article p{line-height:1.9;margin:.7rem 0;overflow-wrap:anywhere}
 article p:last-child{margin-bottom:0}
-time{color:#5944a2;font-size:.83rem;font-weight:700;font-variant-numeric:tabular-nums}
+time{color:#474747;font-size:.83rem;font-weight:700;font-variant-numeric:tabular-nums}
 img{display:block;width:100%;max-width:21rem;height:auto;margin:1.2rem auto 0}
 .destination{color:var(--ink);transition:border-color .15s}
 .destination:hover{border-color:var(--accent)}

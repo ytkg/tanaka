@@ -1,9 +1,9 @@
 const prefix = 'tanaka-pages-';
-const version = prefix + 'v42';
+const version = prefix + 'v43';
 const scope = self.registration.scope;
 const urls = [
   './', './diary/', './notes/', './shelf/', './profile/', './offline.html',
-  './navigation.js?v=23', './home.js?v=18', './diary/diary.js?v=17', './diary/style.css?v=42', './motion.js?v=20', './assets/tanaka-portrait.webp', './assets/tanaka-diary-cutout.webp', './assets/tanaka-plant-cutout.webp', './assets/tanaka-profile-cutout.webp', './assets/tanaka-notes-cutout.webp',
+  './navigation.js?v=23', './home.js?v=18', './diary/diary.js?v=17', './diary/style.css?v=43', './motion.js?v=20', './assets/tanaka-portrait.webp', './assets/tanaka-diary-cutout.webp', './assets/tanaka-plant-cutout.webp', './assets/tanaka-profile-cutout.webp', './assets/tanaka-notes-cutout.webp',
   './diary/index.json', './diary/images/2026-12-12.webp', './pwa.js?v=9',
   './manifest.webmanifest?v=8', './icons/apple-touch-icon-home.png',
   './icons/icon-192-home.png', './icons/icon-512-home.png', './icons/icon-512-home-maskable.png'
