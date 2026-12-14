@@ -149,7 +149,7 @@ def archive(entries):
     rows = []
     for entry in entries:
         ident, title = entry['id'], esc(entry['title'])
-        rows.append(f'<article id="{ident}">{day(entry)}<h2><a class="diary-entry-title" href="{ident}/">{title}</a></h2>\n{body_html(entry, "./")}\n{tag_links(entry["tags"], "tags/")}\n</article>')
+        rows.append(f'<article id="{ident}">{day(entry)}<h2><a class="diary-entry-title" href="{ident}/">{title}</a></h2>\n{tag_links(entry["tags"], "tags/")}\n{body_html(entry, "./")}\n</article>')
     return tag_index(entries) + '\n<section id="entries" aria-label="日記">\n' + '\n'.join(rows) + '\n</section>'
 
 def home(entries):
@@ -175,8 +175,8 @@ def entry_page(shell, entry):
 <p><a href="../">← 日記帳</a></p>
 <section id="entries" aria-label="日記">
 <article id="{ident}">{day(entry)}<h1>{title}</h1>
-{body_html(entry, '../')}
 {tag_links(entry['tags'], '../tags/')}
+{body_html(entry, '../')}
 </article>
 </section>
 </main>'''
@@ -194,7 +194,7 @@ def tag_page(shell, slug, entries):
         excerpt = re.split(r'\n\s*\n', entry['body'].strip())[0]
         if len(excerpt) > 95:
             excerpt = excerpt[:94].rstrip() + '…'
-        rows.append(f'<article>{day(entry)}<h2><a class="diary-entry-title" href="../../{entry["id"]}/">{esc(entry["title"])}</a></h2><p>{esc(excerpt)}</p></article>')
+        rows.append(f'<article>{day(entry)}<h2><a class="diary-entry-title" href="../../{entry["id"]}/">{esc(entry["title"])}</a></h2>{tag_links(entry["tags"], "../")}<p>{esc(excerpt)}</p></article>')
     content = (f'<main><p><a href="../../">← 日記帳</a></p><h1>#{esc(label)}</h1>'
                f'<p>{esc(description)}（{len(entries)}件）</p>'
                '<section id="entries" aria-label="タグが付いた日記">\n' +
