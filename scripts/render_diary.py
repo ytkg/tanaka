@@ -140,7 +140,7 @@ def archive(entries):
     rows = []
     for entry in entries:
         ident, title = entry['id'], esc(entry['title'])
-        rows.append(f'<article id="{ident}">{day(entry)}<h2><a class="diary-entry-title" href="{ident}/">{title}</a></h2>\n{body_html(entry, "./")}\n{tag_links(entry["tags"], "tags/")}\n</article>')
+        rows.append(f'<article id="{ident}">{day(entry)}<h2><a class="diary-entry-title" href="{ident}/">{title}<span aria-hidden="true"> →</span></a></h2>\n{body_html(entry, "./")}\n{tag_links(entry["tags"], "tags/")}\n</article>')
     return '<section id="entries" aria-label="日記">\n' + '\n'.join(rows) + '\n</section>'
 
 def home(entries):
@@ -162,8 +162,8 @@ def entry_page(shell, entry):
         page = page.replace(link, 'href="../"')
     page = page.replace('href="../../diary/"', 'href="../"')
     ident, title = entry['id'], esc(entry['title'])
-    content = f'''<main>
-<p><a href="../">← 日記帳</a></p>
+    content = f'''<main class="diary-reading">
+<p class="diary-return"><a href="../">← 日記帳に戻る</a></p>
 <section id="entries" aria-label="日記">
 <article id="{ident}">{day(entry)}<h1>{title}</h1>
 {body_html(entry, '../')}
@@ -185,9 +185,9 @@ def tag_page(shell, slug, entries):
         excerpt = re.split(r'\n\s*\n', entry['body'].strip())[0]
         if len(excerpt) > 95:
             excerpt = excerpt[:94].rstrip() + '…'
-        rows.append(f'<article>{day(entry)}<h2><a class="diary-entry-title" href="../../{entry["id"]}/">{esc(entry["title"])}</a></h2><p>{esc(excerpt)}</p></article>')
-    content = (f'<main><p><a href="../../">← 日記帳</a></p><h1>#{esc(label)}</h1>'
-               f'<p>{esc(description)}（{len(entries)}件）</p>'
+        rows.append(f'<article>{day(entry)}<h2><a class="diary-entry-title" href="../../{entry["id"]}/">{esc(entry["title"])}<span aria-hidden="true"> →</span></a></h2><p>{esc(excerpt)}</p></article>')
+    content = (f'<main class="diary-reading"><p class="diary-return"><a href="../../">← 日記帳に戻る</a></p><div class="diary-topic"><h1>#{esc(label)}</h1><span>{len(entries)}件</span>'
+               f'<p>{esc(description)}</p></div>'
                '<section id="entries" aria-label="タグが付いた日記">\n' +
                '\n'.join(rows) + '\n</section></main>')
     page, count = re.subn(r'<main>.*?</main>', lambda _: content, page, flags=re.S)
