@@ -352,3 +352,7 @@ main{padding-top:clamp(.55rem,1.6vw,1rem)}
   font-weight: 700;
 }
 #more-notes {scroll-margin-top: .6rem}
+
+.diary-entry-title{color:inherit;text-decoration:none}
+.diary-entry-title:hover,.diary-entry-title:focus-visible{text-decoration:underline}
+.diary-rss{text-align:right;font-size:.875rem}

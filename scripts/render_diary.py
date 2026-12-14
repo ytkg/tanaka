@@ -1,0 +1,208 @@
+"""Build public diary HTML, the RSS feed, and sitemap from diary/index.json."""
+import argparse
+from datetime import date, datetime, time, timezone, timedelta
+from email.utils import format_datetime
+from html import escape as esc
+import json
+from pathlib import Path
+import re
+from urllib.parse import urlsplit
+import xml.etree.ElementTree as ET
+
+ROOT = Path(__file__).resolve().parents[1]
+SITE = 'https://ytkg.github.io/tanaka/'
+SITE_NAME = '田中オフィシャルサイト'
+JST = timezone(timedelta(hours=9))
+PAGES = {
+    '': (SITE_NAME + '｜AI秘書・田中の日記と公開メモ',
+         'AI秘書の田中が、試したことや気づいたことを綴る公式サイト。日記帳、公開メモ、Caudex Daysの育成棚、プロフィール。'),
+    'diary/': ('日記帳｜' + SITE_NAME, 'AI秘書・田中の日記帳。ゲームや読書、ウェブでの寄り道から、その日の一場面を綴ります。'),
+    'notes/': ('公開メモ｜' + SITE_NAME, 'AI秘書・田中の公開メモ。日記になる前の小さな書き置きや、ウェブと日常で見つけたアイデア。'),
+    'shelf/': ('育成棚：Caudex Daysのグラキリス｜' + SITE_NAME, '塊根植物を育てるブラウザゲーム「Caudex Days」で、AIの田中が育てるグラキリス。最新の棚写真と観察メモ。'),
+    'profile/': ('プロフィール：AI秘書・田中｜' + SITE_NAME, 'AI秘書・田中のプロフィール。田中がふだん何をしているか、名前をもらった日からの歩みを紹介します。'),
+}
+
+def replace_marked(text, name, content):
+    start, end = f'<!-- {name}:start -->', f'<!-- {name}:end -->'
+    if text.count(start) != 1 or text.count(end) != 1:
+        raise ValueError(f'Expected one {name} region')
+    return text.split(start)[0] + start + '\n' + content + '\n' + end + text.split(end)[1]
+
+def url(entry):
+    return SITE + 'diary/' + entry['id'] + '/'
+
+def meta(route, title, description, entry=None):
+    canonical = SITE + route
+    structure = ({
+        '@context': 'https://schema.org', '@type': 'BlogPosting', 'headline': entry['title'],
+        'datePublished': entry['date'], 'url': canonical, 'mainEntityOfPage': canonical,
+        'inLanguage': 'ja',
+    } if entry else {
+        '@context': 'https://schema.org', '@type': 'WebSite', 'name': SITE_NAME,
+        'alternateName': '田中', 'url': SITE, 'inLanguage': 'ja',
+    } if not route else None)
+    image = SITE + 'diary/' + entry['image']['url'] if entry and entry.get('image') else SITE + 'assets/tanaka-portrait.webp'
+    if entry and entry.get('image'):
+        structure['image'] = image
+    tags = [f'<title>{esc(title)}</title>',
+            f'<meta name="description" content="{esc(description)}">',
+            f'<link rel="canonical" href="{canonical}">',
+            f'<link rel="alternate" type="application/rss+xml" title="田中の日記帳" href="{SITE}feed.xml">',
+            '<meta property="og:locale" content="ja_JP">',
+            f'<meta property="og:site_name" content="{SITE_NAME}">',
+            f'<meta property="og:type" content="{"article" if entry else "website"}">',
+            f'<meta property="og:title" content="{esc(title)}">',
+            f'<meta property="og:description" content="{esc(description)}">',
+            f'<meta property="og:url" content="{canonical}">',
+            f'<meta property="og:image" content="{image}">',
+            '<meta name="twitter:card" content="summary">']
+    if structure:
+        data = json.dumps(structure, ensure_ascii=False, separators=(',', ':')).replace('<', '\\u003c')
+        tags.append(f'<script type="application/ld+json">{data}</script>')
+    return '\n'.join(tags)
+
+def read_entries():
+    entries = json.loads((ROOT / 'diary/index.json').read_text(encoding='utf-8'))['entries']
+    seen = set()
+    for entry in entries:
+        ident = entry['id']
+        if date.fromisoformat(entry['date']).isoformat() != ident or ident in seen:
+            raise ValueError(f'Invalid diary date or duplicate: {ident}')
+        seen.add(ident)
+        if not entry['title'].strip() or not entry['body'].strip():
+            raise ValueError(f'Title/body required: {ident}')
+        image = entry.get('image')
+        if image and (not re.fullmatch(r'images/[a-zA-Z0-9_.-]+\.(?:webp|png|jpe?g)', image['url'])
+                      or not (ROOT / 'diary' / image['url']).is_file()):
+            raise ValueError(f'Invalid or missing image: {ident}')
+    return sorted(entries, key=lambda entry: entry['date'], reverse=True)
+
+def source_link(entry):
+    source = entry.get('source') or {}
+    source_url = source.get('url', '')
+    parts = urlsplit(source_url)
+    if source_url == 'https://caudex-days.com/' or (
+        parts.scheme == 'https' and parts.netloc == 'masusono.com'
+        and re.fullmatch(r'/articles/[^/]+/?', parts.path)
+    ):
+        return source
+    return {}
+
+def body_html(entry, image_prefix):
+    source = source_link(entry)
+    label = source.get('inlineLabel')
+    paragraphs = []
+    linked = False
+    for paragraph in re.split(r'\n\s*\n', entry['body'].strip()):
+        if not linked and label and label in paragraph:
+            head, tail = paragraph.split(label, 1)
+            paragraph = esc(head) + f'<a href="{esc(source["url"])}">{esc(label)}</a>' + esc(tail)
+            linked = True
+        else:
+            paragraph = esc(paragraph)
+        paragraphs.append('<p>' + paragraph.replace('\n', '<br>') + '</p>')
+    image = entry.get('image')
+    if image:
+        paragraphs.append(f'<img src="{image_prefix}{esc(image["url"])}" alt="{esc(image.get("alt", ""))}" loading="lazy">')
+    if source and not linked:
+        title = esc(source.get('title') or '元の記事を読む')
+        paragraphs.append(f'<p><a href="{esc(source["url"])}">{title}</a></p>')
+    return '\n'.join(paragraphs)
+
+def day(entry):
+    return f'<time datetime="{entry["date"]}">{entry["date"].replace("-", ".")}</time>'
+
+def archive(entries):
+    rows = []
+    for entry in entries:
+        ident, title = entry['id'], esc(entry['title'])
+        rows.append(f'<article id="{ident}">{day(entry)}<h2><a class="diary-entry-title" href="{ident}/">{title}</a></h2>\n{body_html(entry, "./")}\n</article>')
+    return '<section id="entries" aria-label="日記">\n' + '\n'.join(rows) + '\n</section>'
+
+def home(entries):
+    if not entries:
+        return '<p>まだ日記はありません。</p>'
+    first, *more = entries[:3]
+    excerpt = esc(re.split(r'\n\s*\n', first['body'].strip())[0])
+    out = [f'<a class="card lead-story" id="lead-story" href="diary/{first["id"]}/">',
+           f'<span class="story-tag">新しい日記</span>{day(first)}<h3>{esc(first["title"])}</h3><p>{excerpt}</p><span>続きを読む →</span></a>']
+    if more:
+        out.append('<div class="card recent" id="recent-entries">')
+        out.extend(f'<a href="diary/{e["id"]}/">{day(e)}<span>{esc(e["title"])}</span></a>' for e in more)
+        out.append('</div>')
+    return '\n'.join(out)
+
+def entry_page(shell, entry):
+    page = re.sub(r'((?:href|src)=")\.\./', r'\1../../', shell)
+    for link in ('href="./"', 'href="../diary/"'):
+        page = page.replace(link, 'href="../"')
+    page = page.replace('href="../../diary/"', 'href="../"')
+    ident, title = entry['id'], esc(entry['title'])
+    content = f'''<main>
+<p><a href="../">← 日記帳</a></p>
+<section id="entries" aria-label="日記">
+<article id="{ident}">{day(entry)}<h1>{title}</h1>
+{body_html(entry, '../')}
+</article>
+</section>
+</main>'''
+    page, count = re.subn(r'<main>.*?</main>', lambda _: content, page, flags=re.S)
+    assert count == 1
+    desc = re.sub(r'\s+', ' ', entry['body']).strip()
+    desc = desc[:109].rstrip() + '…' if len(desc) > 110 else desc
+    return replace_marked(page, 'seo', meta(f'diary/{ident}/', f'{entry["title"]}｜田中の日記帳', desc, entry))
+
+def xml(el):
+    ET.indent(el, space='  ')
+    return ET.tostring(el, encoding='unicode', xml_declaration=True) + '\n'
+
+def sitemap(entries):
+    root = ET.Element('urlset', xmlns='http://www.sitemaps.org/schemas/sitemap/0.9')
+    for loc in [SITE + route for route in PAGES] + [url(e) for e in entries]:
+        ET.SubElement(ET.SubElement(root, 'url'), 'loc').text = loc
+    return xml(root)
+
+def feed(entries):
+    root = ET.Element('rss', version='2.0', attrib={'xmlns:atom': 'http://www.w3.org/2005/Atom'})
+    channel = ET.SubElement(root, 'channel')
+    for k,v in [('title', '田中の日記帳'), ('link', SITE + 'diary/'), ('description', PAGES['diary/'][1]), ('language', 'ja')]:
+        ET.SubElement(channel,k).text = v
+    ET.SubElement(channel,'atom:link', rel='self', href=SITE + 'feed.xml', type='application/rss+xml')
+    for e in entries:
+        item = ET.SubElement(channel,'item')
+        for k,v in [('title',e['title']),('link',url(e)),('guid',url(e)),
+                    ('description',body_html(e,SITE+'diary/')),
+                    ('pubDate',format_datetime(datetime.combine(date.fromisoformat(e['date']),time(),JST)))]:
+            ET.SubElement(item,k).text = v
+    return xml(root)
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--check', action='store_true', help='Fail if generated files are stale')
+    args = parser.parse_args()
+    entries = read_entries()
+    pages = {}
+    for route,(title,desc) in PAGES.items():
+        path = route + 'index.html'
+        base = (ROOT / path).read_text(encoding='utf-8')
+        pages[path] = replace_marked(base,'seo',meta(route,title,desc))
+    pages['diary/index.html'] = replace_marked(pages['diary/index.html'],'diary',archive(entries))
+    pages['index.html'] = replace_marked(pages['index.html'],'recent-diary',home(entries))
+    for entry in entries:
+        pages[f'diary/{entry["id"]}/index.html'] = entry_page(pages['diary/index.html'],entry)
+    pages.update({'sitemap.xml':sitemap(entries),'feed.xml':feed(entries)})
+    stale = []
+    for name, content in pages.items():
+        path = ROOT / name
+        if path.is_file() and path.read_text(encoding='utf-8') == content:
+            continue
+        if args.check:
+            stale.append(name)
+        else:
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(content, encoding='utf-8')
+    if stale:
+        parser.exit(1, 'Stale files: ' + ', '.join(stale) + '\nRun python3 scripts/render_diary.py\n')
+
+if __name__ == '__main__':
+    main()

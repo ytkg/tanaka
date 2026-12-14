@@ -32,16 +32,6 @@ function loadPage(url) {
   documents.set(key,{at:Date.now(),request});
   return request;
 }
-async function renderPage(url, main) {
-  if (url.pathname === site.pathname) {
-    const {renderHome} = await import('./home.js?v=18');
-    await renderHome(main);
-  }
-  if (url.pathname === new URL('diary/', site).pathname) {
-    const {renderDiary} = await import('./diary/diary.js?v=17');
-    await renderDiary(main);
-  }
-}
 function scrollToPage(url, restore, savedY = positions.get(url.href)) {
   const id = url.hash.slice(1);
   if (restore && savedY !== undefined) {
@@ -65,7 +55,10 @@ async function navigate(url, {push = false, restore = false} = {}) {
     document.querySelector('main').replaceWith(main);
     document.querySelector('.site-footer').replaceWith(footer);
     document.body.className = page.body.className;
-    document.title = page.title;
+    for (const query of ['title','meta[name="description"]','link[rel="canonical"]','meta[property^="og:"]','script[type="application/ld+json"]']) {
+      document.head.querySelectorAll(query).forEach(node => node.remove());
+      page.head.querySelectorAll(query).forEach(node => document.head.append(document.importNode(node,true)));
+    }
     locationKey = url.href;
     scrollToPage(url,restore,savedY);
     window.dispatchEvent(new Event('tanaka:navigate'));
@@ -74,7 +67,6 @@ async function navigate(url, {push = false, restore = false} = {}) {
       heading.tabIndex = -1;
       heading.focus({preventScroll:true});
     }
-    try { await renderPage(url, main); } catch { /* The normal URL remains directly loadable. */ }
     if (ticket === navId && (url.hash || restore)) scrollToPage(url,restore,savedY);
   } catch {
     if (ticket === navId) {
@@ -124,6 +116,4 @@ addEventListener('popstate',() => {
   }
 });
 const initial = new URL(location.href);
-renderPage(initial,document.querySelector('main')).then(() => {
-  if (navId === 0 && initial.hash) scrollToPage(initial,false);
-}).catch(() => {});
+if (initial.hash) scrollToPage(initial,false);

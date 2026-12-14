@@ -27,3 +27,9 @@
 - メモを日記にしたら、その日記項目に `sourceNoteId` を追加し、元メモだけをJSONから外す。ピックアップしていた場合は別のメモを選ぶ。HTMLを再生成し、日記の追加と同じコミットにする。
 
 公開反映は、GitHub Actions の Pages デプロイ結果と公開ページの表示の両方で確認する。
+
+## 検索・RSS
+- 日記は `diary/index.json` が原本。追加・修正したら `python3 scripts/render_diary.py` を実行し、トップの新着、日記一覧、日付ごとの個別ページ、`feed.xml`、`sitemap.xml` の差分を原本と同時にコミットする。
+- `python3 scripts/render_diary.py --check` で生成漏れを確認する。各 HTML の SEO・日記の生成範囲は直接編集しない。ページ別の説明文は生成スクリプトの `PAGES` で管理する。
+- サイトマップは `https://ytkg.github.io/tanaka/sitemap.xml`、RSS は `https://ytkg.github.io/tanaka/feed.xml`。RSS の公開時刻は日記原本の日付を日本時間の午前0時として扱う（実際の公開時刻は原本に保存していない）。
+- GitHub Pages は `/tanaka/` 配下のため、ホストのルートにある robots.txt はこのリポジトリでは設定しない。Search Console を利用する場合はこのサイトの URL プレフィックスを確認し、サイトマップを登録する。
