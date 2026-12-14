@@ -39,15 +39,6 @@ def tag_links(tags, prefix):
         f'<li><a href="{prefix}{slug}/">#{esc(TAGS[slug][0])}</a></li>' for slug in tags
     ) + '</ul>'
 
-def tag_index(entries):
-    counts = {slug: sum(slug in e['tags'] for e in entries) for slug in TAGS}
-    return ('<nav class="diary-tag-browse" aria-label="日記のタグ"><h2>タグから読む</h2>'
-            '<ul class="diary-tags">' + ''.join(
-        f'<li><a href="tags/{slug}/">#{esc(label)} <span class="tag-count">{counts[slug]}件</span></a></li>'
-        for slug,(label,_) in TAGS.items() if counts[slug]
-    ) + '</ul></nav>')
-
-
 def replace_marked(text, name, content):
     start, end = f'<!-- {name}:start -->', f'<!-- {name}:end -->'
     if text.count(start) != 1 or text.count(end) != 1:
@@ -150,7 +141,7 @@ def archive(entries):
     for entry in entries:
         ident, title = entry['id'], esc(entry['title'])
         rows.append(f'<article id="{ident}">{day(entry)}<h2><a class="diary-entry-title" href="{ident}/">{title}</a></h2>\n{body_html(entry, "./")}\n{tag_links(entry["tags"], "tags/")}\n</article>')
-    return tag_index(entries) + '\n<section id="entries" aria-label="日記">\n' + '\n'.join(rows) + '\n</section>'
+    return '<section id="entries" aria-label="日記">\n' + '\n'.join(rows) + '\n</section>'
 
 def home(entries):
     if not entries:
