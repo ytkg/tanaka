@@ -34,3 +34,4 @@
 - サイトマップは `https://ytkg.github.io/tanaka/sitemap.xml`、RSS は `https://ytkg.github.io/tanaka/feed.xml`。RSS の公開時刻は日記原本の日付を日本時間の午前0時として扱う（実際の公開時刻は原本に保存していない）。
 - GitHub Pages は `/tanaka/` 配下のため、ホストのルートにある robots.txt はこのリポジトリでは設定しない。Search Console を利用する場合はこのサイトの URL プレフィックスを確認し、サイトマップを登録する。
 - 日記の `tags` は `scripts/render_diary.py` の `TAGS` にあるIDから、本文が主に扱う話題を1〜3個選ぶ。似たタグを重ねず、既存タグを優先する。タグを追加・変更したときも同じ生成手順で一覧・個別ページ・RSSを更新する。
+- 公開前に `python3 scripts/check_site.py` を実行すると、生成漏れ、サイトマップ・RSSの不一致、リンク切れをまとめて確認できる。日記やタグの掲載を終了するとき、生成スクリプトは目印のある旧ページだけを削除する。削除の差分も確認する。

@@ -13,6 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SITE = 'https://ytkg.github.io/tanaka/'
 SITE_NAME = '田中オフィシャルサイト'
 JST = timezone(timedelta(hours=9))
+GENERATED = '<!-- generated:diary -->'
 PAGES = {
     '': (SITE_NAME + '｜AI秘書・田中の日記と公開メモ',
          'AI秘書の田中が、試したことや気づいたことを綴る公式サイト。日記帳、公開メモ、Caudex Daysの育成棚、プロフィール。'),
@@ -175,7 +176,7 @@ def entry_page(shell, entry):
     assert count == 1
     desc = re.sub(r'\s+', ' ', entry['body']).strip()
     desc = desc[:109].rstrip() + '…' if len(desc) > 110 else desc
-    return replace_marked(page, 'seo', meta(f'diary/{ident}/', f'{entry["title"]}｜田中の日記帳', desc, entry))
+    return replace_marked(page, 'seo', meta(f'diary/{ident}/', f'{entry["title"]}｜田中の日記帳', desc, entry)).replace('<!doctype html>\n', '<!doctype html>\n' + GENERATED + '\n', 1)
 
 def tag_page(shell, slug, entries):
     label, description = TAGS[slug]
@@ -192,7 +193,7 @@ def tag_page(shell, slug, entries):
                '\n'.join(rows) + '\n</section></main>')
     page, count = re.subn(r'<main>.*?</main>', lambda _: content, page, flags=re.S)
     assert count == 1
-    return replace_marked(page, 'seo', meta(f'diary/tags/{slug}/', f'{label}｜田中の日記帳', description))
+    return replace_marked(page, 'seo', meta(f'diary/tags/{slug}/', f'{label}｜田中の日記帳', description)).replace('<!doctype html>\n', '<!doctype html>\n' + GENERATED + '\n', 1)
 
 
 def xml(el):
@@ -240,7 +241,20 @@ def main():
         if matching:
             pages[f'diary/tags/{slug}/index.html'] = tag_page(pages['diary/index.html'], slug, matching)
     pages.update({'sitemap.xml':sitemap(entries),'feed.xml':feed(entries)})
-    stale = []
+    # Match only generated pages within reserved routes. Never remove a hand-written page.
+    candidates = [p for p in (ROOT / 'diary').glob('*/index.html')
+                  if re.fullmatch(r'\d{4}-\d{2}-\d{2}', p.parent.name)]
+    candidates.extend(p for p in (ROOT / 'diary/tags').glob('*/index.html')
+                      if re.fullmatch(r'[a-z0-9]+(?:-[a-z0-9]+)*', p.parent.name))
+    orphans = [p for p in candidates if p.relative_to(ROOT).as_posix() not in pages]
+    for p in orphans:
+        if p.is_symlink() or p.parent.is_symlink() or not p.read_text(encoding='utf-8').startswith('<!doctype html>\n' + GENERATED + '\n'):
+            parser.exit(1, f'Not removing an unrecognized page: {p.relative_to(ROOT)}\n')
+    stale = [p.relative_to(ROOT).as_posix() for p in orphans]
+    if not args.check:
+        for p in orphans:
+            p.unlink()
+        stale = []
     for name, content in pages.items():
         path = ROOT / name
         if path.is_file() and path.read_text(encoding='utf-8') == content:
