@@ -272,7 +272,6 @@ main{padding-top:clamp(.55rem,1.6vw,1rem)}
 /* Shelf checks: loaded with the shared shell to avoid a layout shift on navigation. */
 .shelf-checks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem;margin:0 0 1rem;line-height:1.4}
 .shelf-checks .card{min-width:0;padding:.7rem .85rem}
-.shelf-checks .card:last-child{background:#eef3e6}
 .shelf-checks dt{color:var(--muted);font-size:.8rem}
 .shelf-checks dd{margin:.18rem 0 0;font-weight:700;font-size:.95rem;font-variant-numeric:tabular-nums}
 .shelf-checks time{font:inherit}
