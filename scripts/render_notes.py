@@ -28,12 +28,17 @@ def render(data):
         articles = []
         for note_id in ids:
             note = notes[note_id]
-            articles.append(f'<article class="card" data-note-id="{note_id}"><h3>{escape(note["title"], quote=False)}</h3><p>{escape(note["body"], quote=False)}</p></article>')
+            title = escape(note["title"], quote=False)
+            body = escape(note["body"], quote=False)
+            if modifier:
+                articles.append(f'<article class="card" data-note-id="{note_id}"><h3>{title}</h3><p>{body}</p></article>')
+            else:
+                articles.append(f'<details data-note-id="{note_id}"><summary>{title}</summary><p>{body}</p></details>')
         if not articles:
             return ""
         return "\n".join([
             f'<section class="notes-group{modifier}" aria-labelledby="{heading_id}">',
-            f'<h2 id="{heading_id}">{heading}</h2>', '<div class="notes">',
+            f'<h2 id="{heading_id}">{heading}</h2>', f'<div class="{"notes" if modifier else "notes-index"}">',
             *articles, '</div>', '</section>', '',
         ])
 

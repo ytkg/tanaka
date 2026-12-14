@@ -111,7 +111,7 @@ main{max-width:58rem;padding-top:clamp(1rem,4vw,2rem)}
 .chapter,.official-hero{position:relative;isolation:isolate;overflow:hidden;border:1px solid var(--panel-edge);background:var(--panel);border-radius:1.05rem;color:var(--ink)}
 .chapter{margin:0 0 clamp(1.35rem,4vw,2.5rem);min-height:clamp(11rem,30vw,16.5rem);display:grid;grid-template-columns:minmax(0,1fr) minmax(4rem,23%);align-items:center;gap:.75rem;padding:clamp(1.15rem,5vw,2.8rem)}
 .chapter::before{content:"";position:absolute;z-index:-1;inset:auto -8% -80% 56%;height:165%;border:1px solid #30284818;background:#fff6;border-radius:48%;transform:translateY(var(--drift,0px)) rotate(-18deg)}
-.chapter h1{font-size:clamp(1.9rem,7vw,3.65rem);line-height:1.16}
+.chapter h1{font-size:clamp(1.6rem,7.6vw,3.65rem);line-height:1.16}
 .chapter p:not(.chapter-label){margin:.7rem 0 0;color:#444053;line-height:1.6}
 .chapter-label{margin:0 0 .65rem;font-size:.7rem;letter-spacing:.13em;font-weight:800;color:#4b465c}
 .chapter-figure{width:100%;max-width:9rem;justify-self:center;transform:translateY(var(--float,0px)) rotate(7deg)}
@@ -235,12 +235,10 @@ main{padding-top:clamp(.55rem,1.6vw,1rem)}
 .official-home .official-hero,.home-room,.chapter{margin-bottom:var(--card-gap)}
 .home-room:last-child{margin-bottom:0}
 #entries,.notes,.profile-grid,.shelf-grid{gap:var(--card-gap)}
-.chapter:has(.chapter-photo){grid-template-columns:minmax(0,1fr) minmax(5rem,33%);padding-bottom:0}
-.chapter:has(.chapter-photo)>div{padding-bottom:clamp(1.15rem,5vw,2.8rem)}
+.chapter:has(.chapter-photo){grid-template-columns:minmax(0,1fr) minmax(4rem,33%);gap:.5rem;min-height:0;padding:0 clamp(1rem,5vw,2.8rem)}
+.chapter:has(.chapter-photo)>div{padding-block:clamp(.9rem,3.4vw,2.15rem)}
 .chapter-photo{align-self:end;position:relative;isolation:isolate;width:calc(100% + clamp(1.4rem,7vw,2.75rem));margin:0 0 0 clamp(-.65rem,-2vw,-.35rem)}
-.chapter-photo img{width:100%;margin:0}
-.chapter-photo-diary img{max-width:none;max-height:14rem;object-fit:contain;object-position:left bottom}
-.chapter-photo:not(.chapter-photo-diary) img{max-width:none;height:clamp(9.1rem,32vw,15.25rem);object-fit:contain;object-position:center bottom}
+.chapter-photo img{width:100%;max-width:none;height:clamp(8.25rem,29vw,14rem);margin:0;object-fit:contain;object-position:center bottom}
 .chapter-photo::before{content:"";position:absolute;z-index:-1;inset:14% 3% 0;border-radius:55% 45% 36% 40%;background:color-mix(in srgb,var(--panel) 38%,#fff4b3);transform:translateY(calc(var(--drift,0px) * .3))}
 .chapter-photo-diary::before{inset:8% 9% 0 16%}
 

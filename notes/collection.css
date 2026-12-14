@@ -31,3 +31,24 @@
   margin-top: .63rem;
   font-size: 1rem;
 }
+
+.notes-index {
+  border-block-end: 1px solid var(--line);
+}
+.notes-index details {
+  border-block-start: 1px solid var(--line);
+}
+.notes-index summary {
+  padding: .67rem .25rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.notes-index summary::marker {
+  color: var(--accent);
+  font-size: .8em;
+}
+.notes-index details p {
+  margin: 0 .25rem .9rem 1.15rem;
+  line-height: 1.75;
+  overflow-wrap: anywhere;
+}
