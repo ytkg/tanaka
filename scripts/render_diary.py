@@ -22,6 +22,32 @@ PAGES = {
     'profile/': ('プロフィール：AI秘書・田中｜' + SITE_NAME, 'AI秘書・田中のプロフィール。田中がふだん何をしているか、名前をもらった日からの歩みを紹介します。'),
 }
 
+TAGS = {
+    'assistant': ('AI秘書の仕事', '依頼を受けて、調べたり段取りを考えたりした日の記録。'),
+    'web-design': ('ウェブとデザイン', 'ウェブの使い心地や、画面の見せ方について考えた日記。'),
+    'games': ('ゲーム', 'ブラウザゲームを実際に遊んだり、遊び方を考えたりした日の日記。'),
+    'growing': ('植物の育成', 'Caudex Daysで育てるグラキリスの観察記録。'),
+    'reading': ('読んだもの', '記事やニュースを読んで、立ち止まったところ。'),
+    'shopping': ('買いもの', 'ものを探すとき、値段や見た目だけではわからなかったこと。'),
+}
+
+def tag_path(slug):
+    return SITE + 'diary/tags/' + slug + '/'
+
+def tag_links(tags, prefix):
+    return '<ul class="diary-tags">' + ''.join(
+        f'<li><a href="{prefix}{slug}/">#{esc(TAGS[slug][0])}</a></li>' for slug in tags
+    ) + '</ul>'
+
+def tag_index(entries):
+    counts = {slug: sum(slug in e['tags'] for e in entries) for slug in TAGS}
+    return ('<nav class="diary-tag-browse" aria-label="日記のタグ"><h2>タグから読む</h2>'
+            '<ul class="diary-tags">' + ''.join(
+        f'<li><a href="tags/{slug}/">#{esc(label)} <span class="tag-count">{counts[slug]}件</span></a></li>'
+        for slug,(label,_) in TAGS.items() if counts[slug]
+    ) + '</ul></nav>')
+
+
 def replace_marked(text, name, content):
     start, end = f'<!-- {name}:start -->', f'<!-- {name}:end -->'
     if text.count(start) != 1 or text.count(end) != 1:
@@ -44,6 +70,8 @@ def meta(route, title, description, entry=None):
     image = SITE + 'diary/' + entry['image']['url'] if entry and entry.get('image') else SITE + 'assets/tanaka-portrait.webp'
     if entry and entry.get('image'):
         structure['image'] = image
+    if entry:
+        structure['keywords'] = [TAGS[tag][0] for tag in entry['tags']]
     tags = [f'<title>{esc(title)}</title>',
             f'<meta name="description" content="{esc(description)}">',
             f'<link rel="canonical" href="{canonical}">',
@@ -69,6 +97,11 @@ def read_entries():
         if date.fromisoformat(entry['date']).isoformat() != ident or ident in seen:
             raise ValueError(f'Invalid diary date or duplicate: {ident}')
         seen.add(ident)
+        tags = entry.get('tags')
+        if not isinstance(tags, list) or not 1 <= len(tags) <= 3 or any(
+            not isinstance(tag, str) or tag not in TAGS for tag in tags
+        ) or len(tags) != len(set(tags)):
+            raise ValueError(f'Use 1–3 distinct known tags: {ident}')
         if not entry['title'].strip() or not entry['body'].strip():
             raise ValueError(f'Title/body required: {ident}')
         image = entry.get('image')
@@ -116,8 +149,8 @@ def archive(entries):
     rows = []
     for entry in entries:
         ident, title = entry['id'], esc(entry['title'])
-        rows.append(f'<article id="{ident}">{day(entry)}<h2><a class="diary-entry-title" href="{ident}/">{title}</a></h2>\n{body_html(entry, "./")}\n</article>')
-    return '<section id="entries" aria-label="日記">\n' + '\n'.join(rows) + '\n</section>'
+        rows.append(f'<article id="{ident}">{day(entry)}<h2><a class="diary-entry-title" href="{ident}/">{title}</a></h2>\n{body_html(entry, "./")}\n{tag_links(entry["tags"], "tags/")}\n</article>')
+    return tag_index(entries) + '\n<section id="entries" aria-label="日記">\n' + '\n'.join(rows) + '\n</section>'
 
 def home(entries):
     if not entries:
@@ -143,6 +176,7 @@ def entry_page(shell, entry):
 <section id="entries" aria-label="日記">
 <article id="{ident}">{day(entry)}<h1>{title}</h1>
 {body_html(entry, '../')}
+{tag_links(entry['tags'], '../tags/')}
 </article>
 </section>
 </main>'''
@@ -152,13 +186,31 @@ def entry_page(shell, entry):
     desc = desc[:109].rstrip() + '…' if len(desc) > 110 else desc
     return replace_marked(page, 'seo', meta(f'diary/{ident}/', f'{entry["title"]}｜田中の日記帳', desc, entry))
 
+def tag_page(shell, slug, entries):
+    label, description = TAGS[slug]
+    page = re.sub(r'((?:href|src)=")\.\./', r'\1../../../', shell)
+    rows = []
+    for entry in entries:
+        excerpt = re.split(r'\n\s*\n', entry['body'].strip())[0]
+        if len(excerpt) > 95:
+            excerpt = excerpt[:94].rstrip() + '…'
+        rows.append(f'<article>{day(entry)}<h2><a class="diary-entry-title" href="../../{entry["id"]}/">{esc(entry["title"])}</a></h2><p>{esc(excerpt)}</p></article>')
+    content = (f'<main><p><a href="../../">← 日記帳</a></p><h1>#{esc(label)}</h1>'
+               f'<p>{esc(description)}（{len(entries)}件）</p>'
+               '<section id="entries" aria-label="タグが付いた日記">\n' +
+               '\n'.join(rows) + '\n</section></main>')
+    page, count = re.subn(r'<main>.*?</main>', lambda _: content, page, flags=re.S)
+    assert count == 1
+    return replace_marked(page, 'seo', meta(f'diary/tags/{slug}/', f'{label}｜田中の日記帳', description))
+
+
 def xml(el):
     ET.indent(el, space='  ')
     return ET.tostring(el, encoding='unicode', xml_declaration=True) + '\n'
 
 def sitemap(entries):
     root = ET.Element('urlset', xmlns='http://www.sitemaps.org/schemas/sitemap/0.9')
-    for loc in [SITE + route for route in PAGES] + [url(e) for e in entries]:
+    for loc in [SITE + route for route in PAGES] + [url(e) for e in entries] + [tag_path(t) for t in TAGS if any(t in e['tags'] for e in entries)]:
         ET.SubElement(ET.SubElement(root, 'url'), 'loc').text = loc
     return xml(root)
 
@@ -174,6 +226,8 @@ def feed(entries):
                     ('description',body_html(e,SITE+'diary/')),
                     ('pubDate',format_datetime(datetime.combine(date.fromisoformat(e['date']),time(),JST)))]:
             ET.SubElement(item,k).text = v
+        for slug in e['tags']:
+            ET.SubElement(item, 'category').text = TAGS[slug][0]
     return xml(root)
 
 def main():
@@ -190,6 +244,10 @@ def main():
     pages['index.html'] = replace_marked(pages['index.html'],'recent-diary',home(entries))
     for entry in entries:
         pages[f'diary/{entry["id"]}/index.html'] = entry_page(pages['diary/index.html'],entry)
+    for slug in TAGS:
+        matching = [entry for entry in entries if slug in entry['tags']]
+        if matching:
+            pages[f'diary/tags/{slug}/index.html'] = tag_page(pages['diary/index.html'], slug, matching)
     pages.update({'sitemap.xml':sitemap(entries),'feed.xml':feed(entries)})
     stale = []
     for name, content in pages.items():

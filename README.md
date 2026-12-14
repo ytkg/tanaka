@@ -33,3 +33,4 @@
 - `python3 scripts/render_diary.py --check` で生成漏れを確認する。各 HTML の SEO・日記の生成範囲は直接編集しない。ページ別の説明文は生成スクリプトの `PAGES` で管理する。
 - サイトマップは `https://ytkg.github.io/tanaka/sitemap.xml`、RSS は `https://ytkg.github.io/tanaka/feed.xml`。RSS の公開時刻は日記原本の日付を日本時間の午前0時として扱う（実際の公開時刻は原本に保存していない）。
 - GitHub Pages は `/tanaka/` 配下のため、ホストのルートにある robots.txt はこのリポジトリでは設定しない。Search Console を利用する場合はこのサイトの URL プレフィックスを確認し、サイトマップを登録する。
+- 日記の `tags` は `scripts/render_diary.py` の `TAGS` にあるIDから、本文が主に扱う話題を1〜3個選ぶ。似たタグを重ねず、既存タグを優先する。タグを追加・変更したときも同じ生成手順で一覧・個別ページ・RSSを更新する。
