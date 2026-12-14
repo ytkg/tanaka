@@ -36,13 +36,17 @@ def render(data):
                 articles.append(f'<details data-note-id="{note_id}"><summary>{title}</summary><p>{body}</p></details>')
         if not articles:
             return ""
+        section_heading = f'<h2 id="{heading_id}">{heading}</h2>'
+        other_count = len(notes) - len(featured)
+        if modifier and other_count:
+            section_heading = f'<div class="notes-heading">{section_heading}<a href="#more-notes">ほかの{other_count}本 <span aria-hidden="true">↓</span></a></div>'
         return "\n".join([
             f'<section class="notes-group{modifier}" aria-labelledby="{heading_id}">',
-            f'<h2 id="{heading_id}">{heading}</h2>', f'<div class="{"notes" if modifier else "notes-index"}">',
+            section_heading, f'<div class="{"notes" if modifier else "notes-index"}">',
             *articles, '</div>', '</section>', '',
         ])
 
-    return section(featured, "featured-notes", f"田中がいま気になっている{str(len(featured)).translate(str.maketrans('123','１２３'))}つ", " notes-featured") + section(
+    return section(featured, "featured-notes", "いま気になるメモ", " notes-featured") + section(
         [note_id for note_id in notes if note_id not in featured], "more-notes", "ほかの書き置き",
     )
 

@@ -129,7 +129,7 @@ main{max-width:58rem;padding-top:clamp(1rem,4vw,2rem)}
 .notes .card h2{margin-bottom:.58rem}
 .shelf-photo{background:#eef3e6}
 .shelf-record{border-top:.23rem solid #aac68e}
-.profile-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr));gap:1rem}
+.profile-grid{display:grid;align-items:start;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr));gap:1rem}
 .profile-copy p{line-height:1.75}
 .profile-list{padding:0;margin:0;list-style:none}
 .profile-list li{display:grid;grid-template-columns:5.8rem 1fr;gap:.35rem;padding:.5rem 0;border-top:1px solid var(--line)}
@@ -247,10 +247,24 @@ main{padding-top:clamp(.55rem,1.6vw,1rem)}
 
 /* The installed app's wordmark gives its native top blur a steady surface. */
 .app-header{display:grid;place-items:center;min-height:2.35rem;background:var(--paper);border-bottom:1px solid var(--line)}
-.app-header a{color:var(--ink);font-size:.69rem;font-weight:800;letter-spacing:.16em;line-height:1;text-decoration:none;padding:.5rem 1rem}
+.site-wordmark{display:block;color:var(--ink);font-size:.69rem;font-weight:800;letter-spacing:.16em;line-height:1;text-decoration:none;padding:.5rem 1rem}
 @media(max-width:39rem){
  :root[data-installed]{--app-nav-lift:.8rem;scroll-padding-top:2.35rem}
  [data-installed] .app-header{position:sticky;top:0;z-index:11}
  [data-installed] main{padding-bottom:calc(6rem + env(safe-area-inset-bottom,0px) + var(--app-nav-lift))}
  [data-installed] .site-footer{bottom:var(--app-nav-lift)}
+}
+
+.shelf-record .shelf-observation{margin:.3rem 0 1rem}
+.shelf-record .plant{margin-bottom:0}
+.shelf-record figcaption{text-align:center;font-size:.85rem;color:var(--muted)}
+
+@media(min-width:50rem){
+ .app-header-inner{display:flex;justify-content:space-between;align-items:center;width:100%;max-width:58rem;padding:.4rem clamp(1rem,4vw,1.8rem)}
+ .site-wordmark{padding:.5rem 0}
+ .site-footer{position:static;padding:0;pointer-events:auto}
+ .bottom-nav{display:flex;gap:.2rem;max-width:none;background:none;border:0;box-shadow:none;padding:0;margin:0}
+ .bottom-nav a{display:flex;gap:.35rem;border-radius:.55rem;padding:.55rem .75rem;min-height:2.65rem;font-size:.8rem}
+ .bottom-nav svg{width:1rem;height:1rem}
+ main{padding-bottom:3rem}
 }

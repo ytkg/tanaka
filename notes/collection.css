@@ -52,3 +52,23 @@
   line-height: 1.75;
   overflow-wrap: anywhere;
 }
+
+.notes-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .2rem .75rem;
+  margin: 0 0 .7rem;
+}
+.notes-heading h2 {
+  font-size: clamp(1.17rem, 3.4vw, 1.48rem);
+  margin: 0;
+}
+.notes-heading a {
+  display: inline-block;
+  padding-block: .45rem;
+  font-size: .85rem;
+  font-weight: 700;
+}
+#more-notes {scroll-margin-top: .6rem}
