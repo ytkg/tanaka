@@ -22,3 +22,5 @@
 - 公開メモの元データは `notes/index.json`。各メモは一意の `id` と、プレーンテキストの `title`・`body` を持つ。`featured` に先頭へ出すメモのIDを表示順に3件並べる（メモが3件未満なら全件）。残りは `entries` の順。
 - 元データを編集したら `python3 scripts/render_notes.py` で `notes/index.html` を更新し、`python3 scripts/render_notes.py --check` で一致を確認する。`<!-- notes:start -->` から `<!-- notes:end -->` の間は直接編集しない。元データと生成結果を一緒にコミットする。ブラウザは完成したHTMLを読むので、JSONの取得は不要。
 - メモを日記にしたら、その日記項目に `sourceNoteId` を追加し、元メモだけをJSONから外す。ピックアップしていた場合は別のメモを選ぶ。HTMLを再生成し、日記の追加と同じコミットにする。
+
+公開反映は、GitHub Actions の Pages デプロイ結果と公開ページの表示の両方で確認する。
