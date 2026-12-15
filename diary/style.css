@@ -260,13 +260,13 @@ main{padding-top:clamp(.55rem,1.6vw,1rem)}
 .shelf-record figcaption{text-align:center;font-size:.85rem;color:var(--muted)}
 
 @media(min-width:50rem){
- :root{scroll-padding-top:3.6rem}
+ :root{scroll-padding-top:3.1rem}
  .app-header{position:sticky;top:0;z-index:11}
- .app-header-inner{display:flex;justify-content:space-between;align-items:center;width:100%;max-width:58rem;padding:.4rem clamp(1rem,4vw,1.8rem)}
+ .app-header-inner{display:flex;justify-content:space-between;align-items:center;width:100%;max-width:58rem;padding:.125rem clamp(1rem,4vw,1.8rem)}
  .site-wordmark{padding:.5rem 0}
  .site-footer{position:static;padding:0;pointer-events:auto}
  .bottom-nav{display:flex;gap:.2rem;max-width:none;background:none;border:0;box-shadow:none;padding:0;margin:0}
- .bottom-nav a{display:flex;gap:.35rem;border-radius:.55rem;padding:.55rem .75rem;min-height:2.65rem;font-size:.8rem}
+ .bottom-nav a{display:flex;gap:.35rem;border-radius:.55rem;padding:.35rem .75rem;min-height:2.75rem;font-size:.8rem}
  .bottom-nav svg{width:1rem;height:1rem}
  main{padding-bottom:3rem}
  .official-home{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--card-gap)}
