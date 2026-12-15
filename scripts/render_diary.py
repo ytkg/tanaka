@@ -147,14 +147,10 @@ def archive(entries):
 def home(entries):
     if not entries:
         return '<p>まだ日記はありません。</p>'
-    first, *more = entries[:3]
+    first = entries[0]
     excerpt = esc(re.split(r'\n\s*\n', first['body'].strip())[0])
     out = [f'<a class="card lead-story" id="lead-story" href="diary/{first["id"]}/">',
            f'<span class="story-tag">新しい日記</span>{day(first)}<h3>{esc(first["title"])}</h3><p>{excerpt}</p><span>続きを読む →</span></a>']
-    if more:
-        out.append('<div class="card recent" id="recent-entries">')
-        out.extend(f'<a href="diary/{e["id"]}/">{day(e)}<span>{esc(e["title"])}</span></a>' for e in more)
-        out.append('</div>')
     return '\n'.join(out)
 
 def entry_page(shell, entry):
