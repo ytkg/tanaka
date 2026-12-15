@@ -274,19 +274,19 @@ main{padding-top:clamp(.55rem,1.6vw,1rem)}
  .official-home .official-hero,.official-home .home-room{margin-bottom:0}
  .official-home .official-hero{min-height:0;padding:.85rem clamp(1.5rem,4vw,2.5rem) 0}
  .official-home .official-intro{padding-bottom:1.25rem}
- .official-home .official-intro h1{font-size:clamp(3.6rem,6vw,5rem)}
+ .official-home .official-intro h1{font-size:3rem}
  .official-home .portrait-stage{width:min(100%,13rem);margin:0 auto}
  .official-home .tanaka-portrait{width:100%;height:clamp(11.5rem,18vw,13rem);object-fit:contain;object-position:center bottom}
  .official-home .room-diary{padding:1.15rem 1.35rem}
  .official-home .room-diary::before,.official-home .room-diary::after{display:none}
- .official-home .room-diary h2{font-size:1.5rem}
+ .official-home .room-diary h2{font-size:1.25rem}
  .official-home .room-diary .section-line{padding-bottom:.45rem}
  .official-home .lead-story{padding:.65rem 0 0;border-bottom:0}
- .official-home .lead-story h3{font-size:1.55rem}
+ .official-home .lead-story h3{font-size:1.375rem}
  .official-home .lead-story p{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;max-width:44em;line-height:1.7}
  .official-home .home-room:not(.room-diary){padding:.85rem 1rem;gap:.65rem}
- .official-home .home-room:not(.room-diary) h2{font-size:clamp(1.25rem,2.1vw,1.5rem)}
- .official-home .home-room:not(.room-diary) p{font-size:.9375rem;line-height:1.55}
+ .official-home .home-room:not(.room-diary) h2{font-size:1.25rem}
+ .official-home .home-room:not(.room-diary) p{line-height:1.55}
  .official-home .home-room:not(.room-diary) .room-link{width:2.65rem;height:2.65rem}
 }
 
@@ -295,7 +295,6 @@ main{padding-top:clamp(.55rem,1.6vw,1rem)}
  .official-home .official-hero,.official-home .room-diary{grid-column:span 3}
  .official-home .home-room:not(.room-diary){grid-column:span 2}
  .official-home .official-hero{grid-template-columns:minmax(0,1.18fr) minmax(0,1fr);padding:1rem 1.4rem 0}
- .official-home .official-intro h1{font-size:3.7rem}
  .official-home .portrait-stage{width:100%;max-width:11rem}
  .official-home .tanaka-portrait{height:12.5rem}
  .official-home .room-diary{background:color-mix(in srgb,var(--room) 53%,var(--paper));border:1px solid #c8dce1;padding:1.1rem 1.35rem}
@@ -406,4 +405,18 @@ main{padding-top:clamp(.55rem,1.6vw,1rem)}
   .shelf-checks{gap:.5rem}
   .shelf-checks .card{padding-inline:.55rem}
   .shelf-checks dd{font-size:.8rem}
+}
+
+/* Desktop reading scale: keep controls and the document's zoom settings intact. */
+@media(min-width:50rem){
+ main{font-size:.9375rem}
+ main h2{font-size:1.375rem}
+ .chapter h1{font-size:2rem}
+ .chapter p:not(.chapter-label){margin-top:.45rem}
+ .chapter-photo img{height:11rem}
+ .diary-reading article h1{font-size:1.75rem}
+ .diary-topic h1{font-size:1.625rem}
+ .notes-group > h2,.notes-heading h2{font-size:1.25rem}
+ .notes-featured .card h3{font-size:1.25rem}
+ .notes-featured .card p{font-size:inherit}
 }
