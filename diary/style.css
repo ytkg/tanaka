@@ -269,16 +269,24 @@ main{padding-top:clamp(.55rem,1.6vw,1rem)}
  .bottom-nav a{display:flex;gap:.35rem;border-radius:.55rem;padding:.35rem .75rem;min-height:2.75rem;font-size:.8rem}
  .bottom-nav svg{width:1rem;height:1rem}
  main{padding-bottom:3rem}
- .official-home{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--card-gap)}
+ .official-home{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));max-width:58rem;gap:1rem}
  .official-home .official-hero,.official-home .room-diary{grid-column:1/-1}
  .official-home .official-hero,.official-home .home-room{margin-bottom:0}
- .official-home .official-hero{min-height:0;padding:1.25rem clamp(2rem,5vw,3.5rem) 0}
+ .official-home .official-hero{min-height:0;padding:.85rem clamp(1.5rem,4vw,2.5rem) 0}
  .official-home .official-intro{padding-bottom:1.25rem}
- .official-home .official-intro h1{font-size:clamp(4.5rem,8vw,6.25rem)}
- .official-home .portrait-stage{width:min(100%,15rem);margin:0 auto}
- .official-home .tanaka-portrait{width:100%;height:clamp(14rem,22vw,17rem);object-fit:contain;object-position:center bottom}
- .official-home .home-room:not(.room-diary){padding:1.2rem;gap:.65rem}
- .official-home .home-room:not(.room-diary) h2{font-size:clamp(1.35rem,2.4vw,1.85rem)}
+ .official-home .official-intro h1{font-size:clamp(3.6rem,6vw,5rem)}
+ .official-home .portrait-stage{width:min(100%,13rem);margin:0 auto}
+ .official-home .tanaka-portrait{width:100%;height:clamp(11.5rem,18vw,13rem);object-fit:contain;object-position:center bottom}
+ .official-home .room-diary{padding:1.15rem 1.35rem}
+ .official-home .room-diary::before,.official-home .room-diary::after{display:none}
+ .official-home .room-diary h2{font-size:1.5rem}
+ .official-home .room-diary .section-line{padding-bottom:.45rem}
+ .official-home .lead-story{padding:.65rem 0 0;border-bottom:0}
+ .official-home .lead-story h3{font-size:1.55rem}
+ .official-home .lead-story p{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;max-width:44em;line-height:1.7}
+ .official-home .home-room:not(.room-diary){padding:.85rem 1rem;gap:.65rem}
+ .official-home .home-room:not(.room-diary) h2{font-size:clamp(1.25rem,2.1vw,1.5rem)}
+ .official-home .home-room:not(.room-diary) p{font-size:.9375rem;line-height:1.55}
  .official-home .home-room:not(.room-diary) .room-link{width:2.65rem;height:2.65rem}
 }
 
