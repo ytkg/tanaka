@@ -1,7 +1,7 @@
 const site = new URL('./', import.meta.url);
 const appHome = document.querySelector('.app-header a');
 if (appHome) appHome.href = site.href;
-const routes = new Set(['', 'diary/', 'notes/', 'shelf/', 'profile/'].map(path => new URL(path, site).pathname));
+const routes = new Set(['', 'diary/', 'shelf/', 'profile/'].map(path => new URL(path, site).pathname));
 const documents = new Map();
 const positions = new Map();
 let locationKey = location.href;

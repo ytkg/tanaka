@@ -11,7 +11,7 @@ main{max-width:46rem;margin:auto;padding:0 clamp(1rem,4vw,1.8rem) 3rem}
 h1,h2{overflow-wrap:anywhere;line-height:1.25;letter-spacing:-.035em}
 h1{font-size:clamp(2rem,7vw,3.75rem);margin:0;font-weight:800}
 h2{font-size:clamp(1.23rem,4.7vw,1.75rem);margin:.25rem 0 .75rem}
-#entries,.notes,.destinations{display:grid;gap:1rem}
+#entries,.destinations{display:grid;gap:1rem}
 #entries article,.card{background:#fff;border:1px solid var(--line);border-radius:1.05rem;padding:clamp(1.05rem,4.3vw,2rem);box-shadow:0 .25rem 1rem #21214207}
 article p{line-height:1.9;margin:.7rem 0;overflow-wrap:anywhere}
 article p:last-child{margin-bottom:0}
@@ -104,7 +104,6 @@ main{padding-bottom:calc(6rem + env(safe-area-inset-bottom, 0px))}
 :root{--ink:#26243a;--muted:#5d586c;--line:#d8d0bf;--accent:#4d3577;--paper:#fffaf0;background:var(--paper)}
 .theme-home{--panel:#f5df8e;--panel-edge:#dac269;--tab:#f5df8e}
 .theme-diary{--panel:#c5e5ed;--panel-edge:#a1cbd5;--tab:#c5e5ed}
-.theme-notes{--panel:#f9d0c5;--panel-edge:#e3b1a5;--tab:#f9d0c5}
 .theme-shelf{--panel:#d6e8bd;--panel-edge:#b7cf95;--tab:#d6e8bd}
 .theme-profile{--panel:#dfd4f3;--panel-edge:#c6b5e1;--tab:#dfd4f3}
 main{max-width:58rem;padding-top:clamp(1rem,4vw,2rem)}
@@ -124,16 +123,13 @@ main{max-width:58rem;padding-top:clamp(1rem,4vw,2rem)}
 #entries{max-width:44rem;margin-inline:auto}
 #entries article,.card{background:#fffefa;border:1px solid var(--line);border-radius:.85rem;box-shadow:none}
 #entries article time{display:inline-block;background:#e5f4f6;color:#334955;padding:.14rem .56rem;border-radius:.32rem}
-.notes{grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr))}
-.notes .card{border-top:.23rem solid #e4a18d}
-.notes .card h2{margin-bottom:.58rem}
 .shelf-photo{background:#eef3e6}
 .shelf-record{border-top:.23rem solid #aac68e}
 .profile-grid{display:grid;align-items:start;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr));gap:1rem}
 .profile-copy p{line-height:1.75}
 .profile-list{padding:0;margin:0;list-style:none}
 .profile-list li{display:grid;grid-template-columns:5.8rem 1fr;gap:.35rem;padding:.5rem 0;border-top:1px solid var(--line)}
-.bottom-nav{grid-template-columns:repeat(5,minmax(0,1fr));max-width:29rem;background:#fffdf7;border-color:#d8d0bf;box-shadow:0 .2rem .8rem #30284815}
+.bottom-nav{grid-template-columns:repeat(4,minmax(0,1fr));max-width:29rem;background:#fffdf7;border-color:#d8d0bf;box-shadow:0 .2rem .8rem #30284815}
 .bottom-nav a{font-size:clamp(.59rem,2.55vw,.76rem)}
 .bottom-nav a[aria-current]{background:var(--tab);color:#26243a}
 @media(max-width:360px){.site-footer{padding-inline:.45rem}.bottom-nav{gap:0}.chapter{grid-template-columns:minmax(0,1fr) 3.7rem}}
@@ -159,7 +155,6 @@ body{isolation:isolate}
 .official-home .tanaka-portrait{width:93%}
 .home-room{position:relative;isolation:isolate;overflow:hidden;padding:clamp(1.15rem,5vw,2.6rem);border-radius:.35rem;margin-bottom:.8rem}
 .room-diary{--room:#c5e5ed;background:var(--room)}
-.room-notes{--room:#f9d0c5;background:var(--room)}
 .room-shelf{--room:#d6e8bd;background:var(--room)}
 .room-profile{--room:#dfd4f3;background:var(--room)}
 .home-room:not(.room-diary){display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:1rem}
@@ -171,8 +166,8 @@ body{isolation:isolate}
 .home-room .section-line{border-color:#27213b40}
 .home-room .room-link{display:grid;place-items:center;width:3.15rem;height:3.15rem;background:#fff9;border:1px solid #3a315d52;border-radius:50%;color:#312654;text-decoration:none;font-size:1.45rem}
 .home-room .room-link:hover{background:#fff}
-#entries article,.notes article,.shelf-grid,.profile-copy{position:relative;isolation:isolate;overflow:hidden}
-#entries article::after,.notes article::after,.shelf-grid::after,.profile-copy::after{content:"";position:absolute;z-index:-1;top:.8rem;right:-1.7rem;width:3.6rem;height:3.6rem;border:1px solid var(--panel-edge);background:var(--panel);opacity:.55;border-radius:45% 55% 51% 49%;transform:translateY(var(--float,0px)) rotate(22deg);pointer-events:none}
+#entries article,.shelf-grid,.profile-copy{position:relative;isolation:isolate;overflow:hidden}
+#entries article::after,.shelf-grid::after,.profile-copy::after{content:"";position:absolute;z-index:-1;top:.8rem;right:-1.7rem;width:3.6rem;height:3.6rem;border:1px solid var(--panel-edge);background:var(--panel);opacity:.55;border-radius:45% 55% 51% 49%;transform:translateY(var(--float,0px)) rotate(22deg);pointer-events:none}
 .shelf-grid::after{width:9rem;height:9rem;right:-3rem;top:36%;transform:translateY(var(--drift,0px)) rotate(22deg)}
 @media(max-width:39rem){
  .official-home .official-hero{min-height:auto;padding-bottom:0;gap:.45rem}
@@ -181,14 +176,14 @@ body{isolation:isolate}
  .home-room::before{width:65%}
 }
 @media(prefers-reduced-motion:reduce){
- .motion-backdrop i,.home-room::before,.home-room::after,#entries article::after,.notes article::after,.shelf-grid::after,.profile-copy::after{--travel:0px;--drift:0px;--float:0px}
+ .motion-backdrop i,.home-room::before,.home-room::after,#entries article::after,.shelf-grid::after,.profile-copy::after{--travel:0px;--drift:0px;--float:0px}
 }
 
 /* Continuous layers through the page; writing stays on its own plane. */
 :root{--display-font:"Zen Maru Gothic","Hiragino Maru Gothic ProN",Meiryo,sans-serif}
 h1,h2,h3,.official-intro h1{font-family:var(--display-font);letter-spacing:-.025em}
 .official-intro h1,.chapter h1,.home-room h2{font-weight:900}
-#entries article h2,.notes h2,.profile-copy h2{font-weight:700}
+#entries article h2,.profile-copy h2{font-weight:700}
 .theme-diary #entries{max-width:none}
 .theme-diary #entries article p{max-width:42em}
 .official-home .portrait-leaf{z-index:1;left:-4%;bottom:24%;transform:translateY(calc(var(--drift,0px) * .38)) rotate(-12deg)}
@@ -202,10 +197,10 @@ h1,h2,h3,.official-intro h1{font-family:var(--display-font);letter-spacing:-.025
 }
 
 /* Let the large moving shapes show through the card, not through the text. */
-#entries article,.notes .card,.profile-copy,.shelf-record{background:rgba(255,254,250,.76)}
+#entries article,.profile-copy,.shelf-record{background:rgba(255,254,250,.76)}
 .shelf-photo{background:rgba(238,243,230,.80)}
 .home-room{background:color-mix(in srgb,var(--room) 83%,transparent)}
-#entries article,.notes .card,.profile-copy,.shelf-record{background:rgba(255,254,250,.62)}
+#entries article,.profile-copy,.shelf-record{background:rgba(255,254,250,.62)}
 .shelf-photo{background:rgba(238,243,230,.68)}
 .home-room{background:color-mix(in srgb,var(--room) 71%,transparent)}
 .bottom-nav a[aria-current]{background:#e9e2fa;color:#38286a}
@@ -234,7 +229,7 @@ main{padding-top:clamp(.55rem,1.6vw,1rem)}
 .official-home{padding-top:clamp(.45rem,1.4vw,.9rem)}
 .official-home .official-hero,.home-room,.chapter{margin-bottom:var(--card-gap)}
 .home-room:last-child{margin-bottom:0}
-#entries,.notes,.profile-grid,.shelf-grid{gap:var(--card-gap)}
+#entries,.profile-grid,.shelf-grid{gap:var(--card-gap)}
 .chapter:has(.chapter-photo){grid-template-columns:minmax(0,1fr) minmax(4rem,33%);gap:.5rem;min-height:0;padding:0 clamp(1rem,5vw,2.8rem)}
 .chapter:has(.chapter-photo)>div{padding-block:clamp(.9rem,3.4vw,2.15rem)}
 .chapter-photo{align-self:end;position:relative;isolation:isolate;width:calc(100% + clamp(1.4rem,7vw,2.75rem));margin:0 0 0 clamp(-.65rem,-2vw,-.35rem)}
@@ -243,7 +238,7 @@ main{padding-top:clamp(.55rem,1.6vw,1rem)}
 .chapter-photo-diary::before{inset:8% 9% 0 16%}
 
 /* A small chapter-colour edge ties each card to its heading and footer tab. */
-#entries article,.notes .card,.shelf-record,.profile-copy{border-top:.23rem solid var(--panel-edge)}
+#entries article,.shelf-record,.profile-copy{border-top:.23rem solid var(--panel-edge)}
 
 /* The installed app's wordmark gives its native top blur a steady surface. */
 .app-header{display:grid;place-items:center;min-height:2.35rem;background:var(--paper);border-bottom:1px solid var(--line)}
@@ -269,7 +264,7 @@ main{padding-top:clamp(.55rem,1.6vw,1rem)}
  .bottom-nav a{display:flex;gap:.35rem;border-radius:.55rem;padding:.35rem .75rem;min-height:2.75rem;font-size:.8rem}
  .bottom-nav svg{width:1rem;height:1rem}
  main{padding-bottom:3rem}
- .official-home{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));max-width:58rem;gap:1rem}
+ .official-home{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-width:58rem;gap:1rem}
  .official-home .official-hero,.official-home .room-diary{grid-column:1/-1}
  .official-home .official-hero,.official-home .home-room{margin-bottom:0}
  .official-home .official-hero{min-height:0;padding:.85rem clamp(1.5rem,4vw,2.5rem) 0}
@@ -293,7 +288,7 @@ main{padding-top:clamp(.55rem,1.6vw,1rem)}
 @media(min-width:60rem){
  .official-home{grid-template-columns:repeat(6,minmax(0,1fr))}
  .official-home .official-hero,.official-home .room-diary{grid-column:span 3}
- .official-home .home-room:not(.room-diary){grid-column:span 2}
+ .official-home .home-room:not(.room-diary){grid-column:span 3}
  .official-home .official-hero{grid-template-columns:minmax(0,1.18fr) minmax(0,1fr);padding:1rem 1.4rem 0}
  .official-home .portrait-stage{width:100%;max-width:11rem}
  .official-home .tanaka-portrait{height:12.5rem}
@@ -308,82 +303,6 @@ main{padding-top:clamp(.55rem,1.6vw,1rem)}
 .shelf-checks dd{margin:.18rem 0 0;font-weight:700;font-size:.95rem;font-variant-numeric:tabular-nums}
 .shelf-checks time{font:inherit}
 .theme-shelf .shelf-grid{grid-template-columns:minmax(0,1fr)}
-
-/* Public notes: loaded with the shared shell to avoid a layout shift on navigation. */
-.notes-group + .notes-group {
-  margin-block-start: clamp(1.6rem, 4vw, 2.4rem);
-}
-.notes-group > h2 {
-  font-size: clamp(1.17rem, 3.4vw, 1.48rem);
-  margin: 0 0 .7rem;
-}
-.notes-group .card {
-  min-width: 0;
-  padding: .82rem 1rem;
-}
-.notes-group .card h3 {
-  margin: 0;
-  font-size: 1.05rem;
-  line-height: 1.4;
-  overflow-wrap: anywhere;
-}
-.notes-group .card p {
-  margin-top: .38rem;
-  font-size: .93rem;
-  line-height: 1.72;
-}
-.notes-featured .card {
-  padding: clamp(1.2rem, 3vw, 1.65rem);
-  background: color-mix(in srgb, var(--panel) 33%, var(--paper));
-}
-.notes-featured .card h3 {
-  font-size: clamp(1.3rem, 4.4vw, 1.68rem);
-}
-.notes-featured .card p {
-  margin-top: .63rem;
-  font-size: 1rem;
-}
-
-.notes-index {
-  border-block-end: 1px solid var(--line);
-}
-.notes-index details {
-  border-block-start: 1px solid var(--line);
-}
-.notes-index summary {
-  padding: .67rem .25rem;
-  font-weight: 700;
-  cursor: pointer;
-}
-.notes-index summary::marker {
-  color: var(--accent);
-  font-size: .8em;
-}
-.notes-index details p {
-  margin: 0 .25rem .9rem 1.15rem;
-  line-height: 1.75;
-  overflow-wrap: anywhere;
-}
-
-.notes-heading {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: .2rem .75rem;
-  margin: 0 0 .7rem;
-}
-.notes-heading h2 {
-  font-size: clamp(1.17rem, 3.4vw, 1.48rem);
-  margin: 0;
-}
-.notes-heading a {
-  display: inline-block;
-  padding-block: .45rem;
-  font-size: .85rem;
-  font-weight: 700;
-}
-#more-notes {scroll-margin-top: .6rem}
 
 .diary-entry-title{color:inherit;text-decoration:none}
 .diary-entry-title:hover,.diary-entry-title:focus-visible{text-decoration:underline}
@@ -416,7 +335,4 @@ main{padding-top:clamp(.55rem,1.6vw,1rem)}
  .chapter-photo img{height:11rem}
  .diary-reading article h1{font-size:1.75rem}
  .diary-topic h1{font-size:1.625rem}
- .notes-group > h2,.notes-heading h2{font-size:1.25rem}
- .notes-featured .card h3{font-size:1.25rem}
- .notes-featured .card p{font-size:inherit}
 }

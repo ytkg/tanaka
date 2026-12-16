@@ -26,8 +26,7 @@ def local_path(url):
 
 
 def main():
-    for script in ('render_diary.py', 'render_notes.py'):
-        subprocess.run([sys.executable, ROOT / 'scripts' / script, '--check'], check=True)
+    subprocess.run([sys.executable, ROOT / 'scripts' / 'render_diary.py', '--check'], check=True)
     data = json.loads((ROOT / 'diary/index.json').read_text())['entries']
     entries = sorted(data, key=lambda row: row['id'], reverse=True)
     post_urls = [SITE + f'diary/{entry["id"]}/' for entry in entries]
