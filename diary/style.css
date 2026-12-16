@@ -37,7 +37,7 @@ img{display:block;width:100%;max-width:21rem;height:auto;margin:1.2rem auto 0}
 #recent-status:empty{display:none}
 #entries article{scroll-margin-top:1rem}
 .shelf-grid{display:grid;gap:1rem;align-items:start}
-.shelf-photo{margin:0;text-align:center;padding:.85rem}
+.shelf-photo{margin:0;text-align:center}
 .shelf-photo img{margin:0 auto}
 .shelf-photo figcaption{margin:.65rem 0 0;color:var(--muted);font-size:.8rem}
 .shelf-record dl{margin:.8rem 0}
@@ -123,7 +123,6 @@ main{max-width:58rem;padding-top:clamp(1rem,4vw,2rem)}
 #entries{max-width:44rem;margin-inline:auto}
 #entries article,.card{background:#fffefa;border:1px solid var(--line);border-radius:.85rem;box-shadow:none}
 #entries article time{display:inline-block;background:#e5f4f6;color:#334955;padding:.14rem .56rem;border-radius:.32rem}
-.shelf-photo{background:#eef3e6}
 .shelf-record{border-top:.23rem solid #aac68e}
 .profile-grid{display:grid;align-items:start;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr));gap:1rem}
 .profile-copy p{line-height:1.75}
@@ -198,10 +197,8 @@ h1,h2,h3,.official-intro h1{font-family:var(--display-font);letter-spacing:-.025
 
 /* Let the large moving shapes show through the card, not through the text. */
 #entries article,.profile-copy,.shelf-record{background:rgba(255,254,250,.76)}
-.shelf-photo{background:rgba(238,243,230,.80)}
 .home-room{background:color-mix(in srgb,var(--room) 83%,transparent)}
 #entries article,.profile-copy,.shelf-record{background:rgba(255,254,250,.62)}
-.shelf-photo{background:rgba(238,243,230,.68)}
 .home-room{background:color-mix(in srgb,var(--room) 71%,transparent)}
 .bottom-nav a[aria-current]{background:#e9e2fa;color:#38286a}
 @media(hover:hover) and (pointer:fine){.bottom-nav a:not([aria-current]):hover{background:#f3efe7;color:var(--ink)}}
@@ -298,9 +295,9 @@ main{padding-top:clamp(.55rem,1.6vw,1rem)}
 
 /* Shelf checks: loaded with the shared shell to avoid a layout shift on navigation. */
 .shelf-checks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem;margin:0 0 1rem;line-height:1.4}
-.shelf-checks .card{min-width:0;padding:.7rem .85rem}
+.shelf-checks .card{min-width:0}
 .shelf-checks dt{color:var(--muted);font-size:.8rem}
-.shelf-checks dd{margin:.18rem 0 0;font-weight:700;font-size:.95rem;font-variant-numeric:tabular-nums}
+.shelf-checks dd{margin:.18rem 0 0;text-align:left;font-weight:700;font-size:.95rem;font-variant-numeric:tabular-nums}
 .shelf-checks time{font:inherit}
 .theme-shelf .shelf-grid{grid-template-columns:minmax(0,1fr)}
 
@@ -322,7 +319,6 @@ main{padding-top:clamp(.55rem,1.6vw,1rem)}
 .diary-topic p{flex-basis:100%;margin:0;font-size:.92rem;color:var(--muted)}
 @media(max-width:375px){
   .shelf-checks{gap:.5rem}
-  .shelf-checks .card{padding-inline:.55rem}
   .shelf-checks dd{font-size:.8rem}
 }
 
