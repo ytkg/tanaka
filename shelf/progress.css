@@ -1,0 +1,33 @@
+.shelf-gauge {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  font-variant-numeric: tabular-nums;
+  --gauge-fill: #557d3f;
+  --gauge-track: #e8ecdf;
+}
+
+.shelf-gauge-water {
+  --gauge-fill: #397c9b;
+  --gauge-track: #e0edf2;
+}
+
+.shelf-gauge :is(progress, meter) {
+  appearance: none;
+  -webkit-appearance: none;
+  display: block;
+  width: clamp(2.5rem, 16vw, 7.5rem);
+  height: .5rem;
+  border: 0;
+  border-radius: 1rem;
+  overflow: hidden;
+  background: var(--gauge-track);
+}
+
+.shelf-gauge progress::-webkit-progress-bar { background: var(--gauge-track); }
+.shelf-gauge progress::-webkit-progress-value { background: var(--gauge-fill); border-radius: 1rem; }
+.shelf-gauge progress::-moz-progress-bar { background: var(--gauge-fill); border-radius: 1rem; }
+.shelf-gauge meter::-webkit-meter-bar { background: var(--gauge-track); border: 0; height: .5rem; }
+.shelf-gauge meter::-webkit-meter-optimum-value { background: var(--gauge-fill); border-radius: 1rem; }
+.shelf-gauge meter::-moz-meter-bar { background: var(--gauge-fill); border-radius: 1rem; }
+.shelf-gauge span { min-width: 3ch; }
