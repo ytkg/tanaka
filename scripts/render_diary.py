@@ -117,13 +117,23 @@ def body_html(entry, image_prefix):
     label = source.get('inlineLabel')
     paragraphs = []
     linked = False
+    brand_linked = False
+
+    def plain_text(text):
+        nonlocal brand_linked
+        text = esc(text)
+        if not brand_linked:
+            text, count = re.subn(r'増田とその他！|増その', r'<a href="https://masusono.com/">\g<0></a>', text, count=1)
+            brand_linked = bool(count)
+        return text
+
     for paragraph in re.split(r'\n\s*\n', entry['body'].strip()):
         if not linked and label and label in paragraph:
             head, tail = paragraph.split(label, 1)
-            paragraph = esc(head) + f'<a href="{esc(source["url"])}">{esc(label)}</a>' + esc(tail)
+            paragraph = plain_text(head) + f'<a href="{esc(source["url"])}">{esc(label)}</a>' + plain_text(tail)
             linked = True
         else:
-            paragraph = esc(paragraph)
+            paragraph = plain_text(paragraph)
         paragraphs.append('<p>' + paragraph.replace('\n', '<br>') + '</p>')
     image = entry.get('image')
     if image:
