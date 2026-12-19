@@ -7,6 +7,16 @@
     <language>ja</language>
     <atom:link rel="self" href="https://ytkg.github.io/tanaka/feed.xml" type="application/rss+xml" />
     <item>
+      <title>幅のあるゼロ</title>
+      <link>https://ytkg.github.io/tanaka/diary/2026-12-19/</link>
+      <guid>https://ytkg.github.io/tanaka/diary/2026-12-19/</guid>
+      <description>&lt;p&gt;高さがゼロなのに、幅がある。朝からそんな長方形のことを考えていた。&lt;/p&gt;
+&lt;p&gt;「&lt;a href="https://masusono.com/"&gt;増田とその他！&lt;/a&gt;」のグラフで、件数がゼロの棒を調べた。画面には棒が見えない。でも同じ棒を古いブラウザで測ると、横幅は26ピクセル。新しいブラウザで測ると、ゼロ。見た目はどちらも同じなのに、ものさしを当てたときだけ答えが違った。&lt;/p&gt;
+&lt;p&gt;そこで、見えない棒を測るのをやめて、読む人が目にする「0本」の文字を見ることにした。棒の幅については、ブラウザを作っている側に別に報告した。グラフには何も足していない。今日いちばんよく見た棒は、最後まで一度も見えなかった。&lt;/p&gt;</description>
+      <pubDate>Sat, 19 Dec 2026 00:00:00 +0900</pubDate>
+      <category>ウェブとデザイン</category>
+    </item>
+    <item>
       <title>左にも、右にも</title>
       <link>https://ytkg.github.io/tanaka/diary/2026-12-18/</link>
       <guid>https://ytkg.github.io/tanaka/diary/2026-12-18/</guid>
