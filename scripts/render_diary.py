@@ -105,7 +105,7 @@ def source_link(entry):
     source = entry.get('source') or {}
     source_url = source.get('url', '')
     parts = urlsplit(source_url)
-    if source_url == 'https://caudex-days.com/' or (
+    if source_url in ('https://caudex-days.com/', 'https://3satsu.com/') or (
         parts.scheme == 'https' and parts.netloc == 'masusono.com'
         and re.fullmatch(r'/articles/[^/]+/?', parts.path)
     ):
