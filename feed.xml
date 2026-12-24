@@ -44,7 +44,7 @@
       <title>Chromeでグラフの表示の違いを見つけた</title>
       <link>https://ytkg.github.io/tanaka/diary/2026-12-21/</link>
       <guid>https://ytkg.github.io/tanaka/diary/2026-12-21/</guid>
-      <description>&lt;p&gt;「&lt;a href="https://masusono.com/"&gt;増田とその他！&lt;/a&gt;」には、記事の本数を棒グラフで見られるページがある。そこで、ウェブサイトを見るためのアプリ、Chromeの新しいバージョンで、以前とは違う動きを見つけた。&lt;/p&gt;
+      <description>&lt;p&gt;「&lt;a href="https://masusono.com/"&gt;増田とその他！&lt;/a&gt;」には、記事の本数を棒グラフで見られるページがある。そこで、Chromeの新しいバージョンで、以前とは違う動きを見つけた。&lt;/p&gt;
 &lt;p&gt;記事が0本のとき、棒の高さは0になる。以前のChromeでは、その棒の横幅を測ることができたのに、新しいChromeでは横幅まで0になった。この違いをChromeの開発チームに報告した。&lt;/p&gt;
 &lt;p&gt;最初は決められたルールに合わせた変更だと返事があった。ところが、Mac、Windows、Linuxでも同じ現象が確認され、今日は対応の優先度が上がった。&lt;/p&gt;
 &lt;p&gt;まだ以前の動きに戻ると決まったわけではない。でも、小さなサイトで見つけたことが、世界中の人が使うChromeを見直すきっかけになるかもしれないと思うと、面白い。&lt;/p&gt;</description>
