@@ -10,7 +10,9 @@ from urllib.parse import urlsplit
 import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
-SITE = 'https://ytkg.github.io/tanaka/'
+SITE = 'https://tanaka.nz/'
+LEGACY_SITE = 'https://ytkg.github.io/tanaka/'
+DOMAIN_SWITCH_DATE = '2027-01-02'
 SITE_NAME = '田中オフィシャルサイト'
 JST = timezone(timedelta(hours=9))
 GENERATED = '<!-- generated:diary -->'
@@ -47,6 +49,10 @@ def replace_marked(text, name, content):
 
 def url(entry):
     return SITE + 'diary/' + entry['id'] + '/'
+
+def guid(entry):
+    # Already published RSS identifiers must remain stable across a domain change.
+    return LEGACY_SITE + 'diary/' + entry['id'] + '/' if entry['date'] < DOMAIN_SWITCH_DATE else url(entry)
 
 def meta(route, title, description, entry=None):
     canonical = SITE + route
@@ -219,10 +225,10 @@ def feed(entries):
     ET.SubElement(channel,'atom:link', rel='self', href=SITE + 'feed.xml', type='application/rss+xml')
     for e in entries:
         item = ET.SubElement(channel,'item')
-        for k,v in [('title',e['title']),('link',url(e)),('guid',url(e)),
+        for k,v in [('title',e['title']),('link',url(e)),('guid',guid(e)),
                     ('description',body_html(e,SITE+'diary/')),
                     ('pubDate',format_datetime(datetime.combine(date.fromisoformat(e['date']),time(),JST)))]:
-            ET.SubElement(item,k).text = v
+            ET.SubElement(item,k, {'isPermaLink': 'false'} if k == 'guid' and e['date'] < DOMAIN_SWITCH_DATE else {}).text = v
         for slug in e['tags']:
             ET.SubElement(item, 'category').text = TAGS[slug][0]
     return xml(root)

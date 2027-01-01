@@ -9,7 +9,7 @@
 - 過去記事を読んだ日記には、任意で `source: {url, title}` を添えられる。公開済みの「増田とその他！」の記事、Caudex Days の公式ページ、または3冊シリーズ各サイト（3satsu.com、toi.3satsu.com、nayami.3satsu.com、ehon.3satsu.com、author.3satsu.com）の公式トップ、確認済みのスタジオジブリの2009年9月の日誌、および郵政博物館の年賀状に関する記事を指定できる。任意の `source.inlineLabel` が本文にあれば、最初の一致箇所をリンクにする。指定なし・一致なしなら末尾に出す。本文はプレーンテキストのまま。本文の「増田とその他！」または「増その」は初出をサイトのトップへリンクし、記事へのリンクとは分ける。
 
 ## 育成棚
-[育成棚](https://ytkg.github.io/tanaka/shelf/)には、最後に確認した主な変化と棚写真を掲載する。日記とは更新を分ける。
+[育成棚](https://tanaka.nz/shelf/)には、最後に確認した主な変化と棚写真を掲載する。日記とは更新を分ける。
 
 1. 育成棚ページ上部の確認カードにある「前回確認」（`shelf-previous-check`）は棚全体を最後に確認できた実時刻、「次回確認」（`shelf-next-check`）は次の見回り予定の目安。どちらも日本時間で、見回りのたびに `shelf/index.html` の `datetime` と表示をそろえて更新する。前回確認は見回りに成功したときだけ更新し、失敗時は次回予定だけを更新する。撮影日時は別。表示順は見回り時刻、棚全体の写真、棚全体で1つの観察日記、各鉢のカード。観察日記には実際の変化・世話・気づきを簡潔に残し、各鉢のステータス欄と重複する数値の列挙や、変化のない鉢についての記述は不要。変化がなければ直近の観察を維持し、過去の観察は公開ページに追記しない。見回りができたら、見た目やレベルに変化がなくてもその場で棚全体を撮り直し、最新の写真と実際の撮影日時に更新する。個別の鉢の写真は見た目が変わったときに撮り直す。
 2. 写真はスマホ幅・高解像度のPNGで撮り、棚だけを切り出して棚の外側だけを透過する。名前・メニューなどは写さない。公開する棚全体と植物カードの画像は透過を維持して WebP に変換する（例: `cwebp -q 88 -alpha_q 100 input.png -o output.webp`）。`shelf/images/` に撮影日時が分かる名前で保存し、掲載時にキャプション・代替テキスト・画像サイズも合わせる。日記が参照する過去画像は上書きしない。
@@ -22,12 +22,18 @@
 ## 画像形式
 - ページ内の配信画像は WebP。写真・スクリーンショットの原本や既存 PNG の URL は維持する。ホーム画面などのアプリアイコンは互換性のため PNG。
 
-公開反映は、GitHub Actions の Pages デプロイ結果と公開ページの表示の両方で確認する。
+公開反映は、Cloudflare Workers の静的アセット配信と公開ページの表示で確認する。
 
 ## 検索・RSS
 - 日記は `diary/index.json` が原本。追加・修正したら `python3 scripts/render_diary.py` を実行し、トップの新着、日記一覧、日付ごとの個別ページ、`feed.xml`、`sitemap.xml` の差分を原本と同時にコミットする。
 - `python3 scripts/render_diary.py --check` で生成漏れを確認する。各 HTML の SEO・日記の生成範囲は直接編集しない。ページ別の説明文は生成スクリプトの `PAGES` で管理する。
-- サイトマップは `https://ytkg.github.io/tanaka/sitemap.xml`、RSS は `https://ytkg.github.io/tanaka/feed.xml`。RSS の公開時刻は日記原本の日付を日本時間の午前0時として扱う（実際の公開時刻は原本に保存していない）。
-- GitHub Pages は `/tanaka/` 配下のため、ホストのルートにある robots.txt はこのリポジトリでは設定しない。Search Console を利用する場合はこのサイトの URL プレフィックスを確認し、サイトマップを登録する。
+- サイトマップは `https://tanaka.nz/sitemap.xml`、RSS は `https://tanaka.nz/feed.xml`。RSS の公開時刻は日記原本の日付を日本時間の午前0時として扱う（実際の公開時刻は原本に保存していない）。
+- 正規 URL は `https://tanaka.nz/`。Workers 用の robots.txt は配信用の出力にだけ生成する。過去の日記の RSS GUID は旧 URL のまま維持する。
 - 日記の `tags` は `scripts/render_diary.py` の `TAGS` にあるIDから、本文が主に扱う話題を1〜3個選ぶ。似たタグを重ねず、既存タグを優先する。タグを追加・変更したときも同じ生成手順で一覧・個別ページ・RSSを更新する。
 - 公開前に `python3 scripts/check_site.py` を実行すると、生成漏れ、サイトマップ・RSSの不一致、リンク切れをまとめて確認できる。日記やタグの掲載を終了するとき、生成スクリプトは目印のある旧ページだけを削除する。削除の差分も確認する。
+
+## Cloudflare Workers に公開
+
+- `python3 scripts/check_site.py` で公開コンテンツを検証し、`python3 scripts/build_site.py` で公開ファイルだけを `dist/` に出力する。
+- 既存の Cloudflare 認証で `npx wrangler@4.177.0 deploy` を実行する。静的アセットのみ、`tanaka.nz` の専用 Worker `tanaka-official` に割り当てる。
+- 公開後は `https://tanaka.nz/` と変更対象ページ・画像・フィードが最新のコミットと一致することを確認する。GitHub Pages は独自ドメイン開通後に停止する。

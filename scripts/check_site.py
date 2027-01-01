@@ -8,7 +8,7 @@ from urllib.parse import unquote, urljoin, urlsplit
 from xml.etree import ElementTree as ET
 
 sys.dont_write_bytecode = True
-from render_diary import PAGES, ROOT, SITE, TAGS
+from render_diary import PAGES, ROOT, SITE, TAGS, guid
 
 class Page(HTMLParser):
     def __init__(self, source):
@@ -38,7 +38,7 @@ def main():
     rss = ET.parse(ROOT / 'feed.xml').findall('./channel/item')
     assert [item.findtext('link') for item in rss] == post_urls, 'RSS article links'
     for item, entry, url in zip(rss, entries, post_urls):
-        assert item.findtext('guid') == url and item.findtext('title') == entry['title'], url
+        assert item.findtext('guid') == guid(entry) and item.findtext('title') == entry['title'], url
         assert [c.text for c in item.findall('category')] == [TAGS[tag][0] for tag in entry['tags']], url
     for url in actual:
         page = Page(local_path(url).read_text(encoding='utf-8'))
