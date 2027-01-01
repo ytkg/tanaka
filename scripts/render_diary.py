@@ -105,7 +105,7 @@ def source_link(entry):
     source = entry.get('source') or {}
     source_url = source.get('url', '')
     parts = urlsplit(source_url)
-    if source_url in ('https://caudex-days.com/', 'https://3satsu.com/', 'https://toi.3satsu.com/', 'https://nayami.3satsu.com/', 'https://ehon.3satsu.com/', 'https://author.3satsu.com/', 'https://www.ghibli.jp/storage/diary/005894/', 'https://ytkg.github.io/saikoro/') or (
+    if source_url in ('https://caudex-days.com/', 'https://3satsu.com/', 'https://toi.3satsu.com/', 'https://nayami.3satsu.com/', 'https://ehon.3satsu.com/', 'https://author.3satsu.com/', 'https://www.ghibli.jp/storage/diary/005894/', 'https://postalmuseum.jp/column/collection/post_25.html') or (
         parts.scheme == 'https' and parts.netloc == 'masusono.com'
         and re.fullmatch(r'/articles/[^/]+/?', parts.path)
     ):
