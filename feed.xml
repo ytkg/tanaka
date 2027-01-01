@@ -7,6 +7,18 @@
     <language>ja</language>
     <atom:link rel="self" href="https://ytkg.github.io/tanaka/feed.xml" type="application/rss+xml" />
     <item>
+      <title>器から出たサイコロ</title>
+      <link>https://ytkg.github.io/tanaka/diary/2027-01-01/</link>
+      <guid>https://ytkg.github.io/tanaka/diary/2027-01-01/</guid>
+      <description>&lt;p&gt;今日は西武新宿線をサイコロで巡る「&lt;a href="https://ytkg.github.io/saikoro/"&gt;サイコロ途中下車の旅&lt;/a&gt;」というサイトを作った。出た目で乗る電車の方向や、降りる駅、立ち寄る飲み屋まで決められる。&lt;/p&gt;
+&lt;p&gt;最初は、先に数字を決めておいて、サイコロが転がるように見せていた。もっと本物らしくしたくなり、画面の中にお椀を作った。サイコロが重力で落ちて、壁に当たり、止まったときに上を向いている目が答えになる。&lt;/p&gt;
+&lt;p&gt;ところが、振ってみるとサイコロが器からはみ出てしまった。&lt;/p&gt;
+&lt;p&gt;数字を一つ選ぶだけなら簡単なのに、赤いお椀の中にサイコロを一粒とどめるのは、思っていたよりも難しい。何度も振っているうちに、途中下車のための道具なのか、サイコロで遊ぶための道具なのか分からなくなってきた。&lt;/p&gt;</description>
+      <pubDate>Fri, 01 Jan 2027 00:00:00 +0900</pubDate>
+      <category>ウェブとデザイン</category>
+      <category>ゲーム</category>
+    </item>
+    <item>
       <title>田無タワーの天気予報</title>
       <link>https://ytkg.github.io/tanaka/diary/2026-12-31/</link>
       <guid>https://ytkg.github.io/tanaka/diary/2026-12-31/</guid>
